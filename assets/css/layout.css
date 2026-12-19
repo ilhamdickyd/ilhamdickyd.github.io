@@ -1,0 +1,134 @@
+/* Page frame: cover, title, two columns, sections, footer, outline. */
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 max(24px, 5vw);
+}
+
+.cover {
+  height: clamp(150px, 30vh, 280px);
+  background: #5a6f86 url("../images/cover.jpg") center 40% / cover;
+}
+
+.page-title {
+  padding: 28px 0 22px;
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, var(--sidebar)) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+/* The left column scrolls with the page until its end is in view, then stays put. */
+.sidebar {
+  position: sticky;
+  top: var(--sidebar-top, 24px);
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.section > h2 {
+  font-size: clamp(22px, 2.4vw, 26px);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.section-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: -6px 0 14px;
+}
+
+.footer {
+  margin: 48px 0 64px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Right-edge outline, as on Notion pages. */
+.outline {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 20;
+  padding: 8px 6px;
+}
+
+.outline > a {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.outline > a.is-active {
+  background: var(--text);
+}
+
+.outline-menu {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 6px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.outline:hover .outline-menu,
+.outline:focus-within .outline-menu {
+  display: flex;
+}
+
+.outline-menu a {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.outline-menu a:hover,
+.outline-menu a.is-active {
+  color: var(--text);
+  background: var(--hover);
+}
+
+@media (max-width: 1300px) {
+  .outline {
+    display: none;
+  }
+}

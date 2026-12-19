@@ -1,0 +1,515 @@
+/* Reusable blocks. */
+
+/* Sidebar blocks */
+.photo {
+  display: block;
+  width: min(100%, 230px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.block {
+  margin-top: 30px;
+}
+
+.block > h3 {
+  font-size: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.icon-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.icon-row svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 14px 6px;
+  margin-top: 6px;
+}
+
+.label {
+  display: block;
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.box ul {
+  margin: 0 0 10px;
+  padding-left: 22px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.box li {
+  padding: 2px 0;
+}
+
+.box p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.box small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Callout */
+.callout {
+  display: flex;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.callout > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  color: var(--text-soft);
+}
+
+.callout h3 {
+  font-size: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.callout p {
+  margin: 0 0 4px;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* Section buttons */
+.page-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.page-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+  text-underline-offset: 4px;
+}
+
+.page-nav a:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+@media (max-width: 620px) {
+  .page-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Page link, as Notion shows a linked page */
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 6px 0 -6px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.page-link:hover {
+  background: var(--hover);
+}
+
+.page-link svg {
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+}
+
+.page-link span {
+  border-bottom: 1px solid var(--underline);
+}
+
+/* Research */
+.paper + .paper {
+  margin-top: 22px;
+}
+
+.paper h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.meta {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.bullets {
+  margin: 0 0 10px;
+  padding-left: 22px;
+  color: var(--text-soft);
+}
+
+.bullets li {
+  padding: 2px 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  margin: 12px 0 4px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.table th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  padding: 0 6px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* Project gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 980px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--surface-raised);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 14px;
+}
+
+.card-title {
+  display: flex;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.card-title svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.card-points {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.card-points li {
+  padding: 1px 0;
+}
+
+.card-points b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.card-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 8px 6px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Experience and education */
+.entry {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  object-fit: contain;
+  padding: 5px;
+}
+
+.logo-fallback {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logo-fallback.is-long {
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.entry b {
+  font-weight: 600;
+}
+
+.entry-org {
+  color: var(--text-soft);
+}
+
+.entry-date {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.entry ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.entry li {
+  padding: 2px 0;
+}
+
+/* Side peek */
+.peek-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.peek-dim.is-open {
+  display: block;
+}
+
+.peek {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  width: min(720px, 100%);
+  overflow-y: auto;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+}
+
+.peek.is-open {
+  transform: none;
+}
+
+.peek-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  background: var(--bg);
+}
+
+.peek-bar button {
+  min-width: 44px;
+  min-height: 40px;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.peek-bar button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.peek-body {
+  padding: 0 clamp(20px, 5vw, 56px) 48px;
+}
+
+.peek-body > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.peek-body h2 {
+  margin: 20px 0 16px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.props {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0 0 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.props dt {
+  color: var(--text-muted);
+}
+
+.props dd {
+  margin: 0;
+}
+
+.peek-body h3 {
+  margin: 20px 0 6px;
+  font-size: 18px;
+}
+
+.peek-body p {
+  margin: 0;
+  color: var(--text-soft);
+}

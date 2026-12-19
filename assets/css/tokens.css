@@ -1,0 +1,34 @@
+/* Colors and type, matched to Notion's dark theme. */
+:root {
+  color-scheme: dark;
+
+  --bg: #191919;
+  --surface: #202020;
+  --surface-raised: #252525;
+  --hover: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.09);
+
+  --text: #f0efed;
+  --text-soft: #d4d4d2;
+  --text-muted: #9b9a97;
+  --underline: rgba(255, 255, 255, 0.25);
+  --focus: #2383e2;
+
+  --tag-gray: #373737;
+  --tag-brown: #4a3628;
+  --tag-orange: #5c3b23;
+  --tag-yellow: #564328;
+  --tag-green: #243d30;
+  --tag-blue: #143a4e;
+  --tag-purple: #3c2d49;
+  --tag-pink: #4e2c3c;
+  --tag-red: #522e2a;
+
+  --font:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial,
+    sans-serif;
+
+  --page-max: 1180px;
+  --sidebar: 290px;
+  --radius: 6px;
+}
