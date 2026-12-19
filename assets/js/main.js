@@ -7,7 +7,6 @@ import { renderTimeline } from "./timeline.js";
 import { renderOutsideWork } from "./outside-work.js";
 import { renderNotes, findNote } from "./notes.js";
 import { renderDocPage } from "./doc-page.js";
-import { places } from "../../content/outside-work.js";
 import { renderOutline } from "./outline.js";
 import { startRouter } from "./router.js";
 
@@ -32,7 +31,7 @@ const peek = createPeek({
   close: $("peek-close"),
   expand: $("peek-expand"),
 });
-renderProjects({ gallery: $("gallery"), more: $("more"), section: $("projects") }).onOpen(peek.show);
+renderProjects({ gallery: $("gallery"), pager: $("pager"), section: $("projects") }).onOpen(peek.show);
 
 // Outline and the subpage
 renderOutline($("outline"), [
@@ -84,24 +83,6 @@ startRouter({
               ["Date", note.date],
             ],
             file: `content/notes/${note.slug}.md`,
-          }),
-      };
-    },
-    stories: (slug) => {
-      const story = places.map((p) => p.story).find((s) => s?.slug === slug);
-      if (!story) return null;
-      return {
-        title: story.title,
-        render: (root) =>
-          renderDocPage(root, {
-            crumbs: [
-              home,
-              { label: "Outside work", href: "#outside-work" },
-              { label: story.title, href: `#stories/${slug}` },
-            ],
-            icon: story.icon,
-            title: story.title,
-            file: `content/stories/${slug}.md`,
           }),
       };
     },

@@ -10,7 +10,7 @@
     />
     <meta
       name="claude:search"
-      content="A one-page profile laid out like a dark Notion page: cover photo, page title, a left column with photo, contact, resume, skills, leadership and honors, and a right column with an about callout, section buttons, research results, a project gallery that opens each project in a side panel, experience and education with logos, and a link to a photo subpage. Also known as a Notion-style portfolio or academic homepage."
+      content="A one-page profile laid out like a dark Notion page: cover photo, page title, a left column with photo, contact, resume, skills, leadership and honors, and a right column with an about callout, section buttons, research results, a paged project gallery that opens each project in a centered window, experience and education with logos, and a link to a photo subpage. Also known as a Notion-style portfolio or academic homepage."
     />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -47,14 +47,12 @@
 
           <section class="section" id="projects">
             <h2>Projects</h2>
-            <p class="section-hint">Open a project for the full details.</p>
             <div class="gallery" id="gallery"></div>
-            <button class="more" id="more" type="button"></button>
+            <nav class="pager" id="pager" aria-label="Project pages"></nav>
           </section>
 
           <section class="section" id="notes">
             <h2>Notes</h2>
-            <p class="section-hint">What I'm learning, written down as I go.</p>
             <div id="notes-list"></div>
           </section>
 

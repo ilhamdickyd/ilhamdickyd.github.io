@@ -325,12 +325,20 @@
   color: var(--text-muted);
 }
 
-.more {
+.pager {
   display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.pager button {
+  display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  margin-top: 12px;
-  padding: 8px 6px;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
   background: none;
   border: 0;
   border-radius: 4px;
@@ -340,9 +348,25 @@
   cursor: pointer;
 }
 
-.more:hover {
+.pager button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pager button:hover:not(:disabled) {
   background: var(--hover);
   color: var(--text);
+}
+
+.pager button[aria-current="page"] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 /* Experience and education */
@@ -407,6 +431,13 @@
 
 .entry li {
   padding: 2px 0;
+}
+
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 14px;
 }
 
 /* Project window: centered, like Notion's center peek */

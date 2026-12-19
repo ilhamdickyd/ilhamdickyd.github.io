@@ -1,4 +1,5 @@
 import { esc, each, initials } from "./utils.js";
+import { pageLink } from "./sections.js";
 
 const fallback = (name) => {
   const mark = initials(name);
@@ -17,6 +18,7 @@ const entry = (e) => `
       <div class="entry-org">${esc(e.org)}</div>
       <div class="entry-date">${esc(e.date)}</div>
       <ul>${each(e.points, (p) => `<li>${esc(p)}</li>`)}</ul>
+      ${e.links ? `<div class="entry-links">${each(e.links, (l) => pageLink(l.label, l.href))}</div>` : ""}
     </div>
   </div>`;
 

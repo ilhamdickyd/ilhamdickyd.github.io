@@ -3,7 +3,6 @@
  *   #outside-work       the photo page
  *   #projects/<id>      a project as a full page
  *   #notes/<slug>       a learning note
- *   #stories/<slug>     a travel story
  *   anything else       the profile (a hash like #projects scrolls to that section)
  */
 export function startRouter({ views, outline, pages }) {

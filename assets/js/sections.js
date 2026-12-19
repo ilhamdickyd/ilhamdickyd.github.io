@@ -7,16 +7,19 @@ import { esc, each } from "./utils.js";
 const NAV = [
   ["Research", "#research"],
   ["Projects", "#projects"],
+  ["Notes", "#notes"],
   ["Experience", "#experience"],
   ["Education", "#education"],
   ["Resume", "#resume"],
-  ["Notes", "#notes"],
   ["Honors", "#honors"],
   ["Life", "#life"],
 ];
 
-export const pageLink = (label, href) =>
-  `<a class="page-link" href="${esc(href)}">${icons.page}<span>${esc(label)}</span></a>`;
+// Links to other sites open in a new tab; links that start with # stay on this page.
+export const pageLink = (label, href) => {
+  const external = /^https?:/.test(href) ? ' target="_blank" rel="noreferrer"' : "";
+  return `<a class="page-link" href="${esc(href)}"${external}>${icons.page}<span>${esc(label)}</span></a>`;
+};
 
 export function renderIntro(root) {
   root.innerHTML = `

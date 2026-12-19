@@ -3,18 +3,22 @@
 // sections: shown in the project window in this order: The problem, What I did, Results.
 //   Each section has text, points (a bullet list), steps ([label, text] pairs, numbered), or a mix.
 // gallery: images shown at the end of the project window.
+// type: Research, Software, or Analytics, the same categories as the portfolio.
 
 const G = "assets/images/projects/gallery/";
 const PORTFOLIO = "https://portfolio-ilham.vercel.app/projects/";
 const REPORT =
   "https://portfolio-ilham.vercel.app/files/Projects/Comparative_Evaluation_of_DiffWave_and_BigVGAN_Vocoders_for_Fine-tuned_Text-to-Speech_Synthesis_with_Limited_Training_Data.pdf";
 
+const THESIS =
+  "https://portfolio-ilham.vercel.app/files/Projects/Academic_Stress_Classification_IndoBERT_LIWC_Report.pdf";
+
 export const projects = [
   {
     id: "transcriber",
     title: "Transcriber",
     date: "Nov 2026 to present",
-    type: "Individual, at work",
+    type: "Software",
     role: "ML and full-stack developer",
     context: "Internal tool for the research team at Omaha Investments",
     outcome: "Up to 45% fewer transcription errors than a single model, in internal testing",
@@ -81,13 +85,13 @@ export const projects = [
       },
       { src: G + "transcriber-3.jpg", alt: "The front page of Transcriber" },
     ],
-    links: [{ label: "Write-up and demo video", href: PORTFOLIO + "transcriber" }],
+    links: [{ label: "Write-up", href: PORTFOLIO + "transcriber" }],
   },
   {
     id: "diffwave-bigvgan",
     title: "DiffWave vs. BigVGAN Vocoder",
     date: "Aug 2026",
-    type: "Research internship",
+    type: "Research",
     role: "Research intern",
     context: "KAI-X Research Internship, STATHT Lab, KAIST",
     outcome: "PESQ up 36.4% and MCD down 28.2% over the pretrained model",
@@ -133,8 +137,8 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "MCD 5.820 → 4.180 dB, 28.2% lower than the pretrained model",
-          "PESQ 1.701 → 2.320 (+36.4%), STOI 0.872 → 0.925",
+          "MCD dropped from 5.820 to 4.180 dB, 28.2% lower than the pretrained model",
+          "PESQ rose from 1.701 to 2.320, 36.4% higher, and STOI from 0.872 to 0.925",
           "A vocoder trained on English doesn't carry over to another language on its own, but a little fine-tuning closes much of the gap",
         ],
       },
@@ -149,10 +153,81 @@ export const projects = [
     ],
   },
   {
+    id: "academic-stress-indobert",
+    title: "Academic Stress Classification with IndoBERT",
+    date: "Sep 2026",
+    type: "Research",
+    role: "Researcher",
+    context: "Undergraduate thesis, Universitas Airlangga",
+    outcome: "F1-score of 77.17% on 415 held-out tweets",
+    image: "assets/images/projects/academic-stress.jpg",
+    tags: ["Python", "PyTorch", "IndoBERT", "Transformers"],
+    highlights: [
+      "**50,400** tweets from one academic year",
+      "**2,071** labeled by three annotators, Fleiss' Kappa **0.8268**",
+      "F1 of **77.17%** with IndoBERT alone",
+    ],
+    overview:
+      "My undergraduate thesis. A model that tells whether a tweet from an Indonesian university student expresses academic stress, and a test of whether two linguistic indicators adapted from LIWC help IndoBERT do it better.",
+    sections: [
+      {
+        heading: "The problem",
+        text: "Students vent about coursework, exams, and thesis revisions on X far more than anyone could read by hand. Research on this for Indonesian students is scarce, and earlier studies disagree on whether LIWC features add anything to a transformer model. The aim was to read patterns in language, not to diagnose anyone.",
+        points: [
+          "Social media text is messy: retweets, duplicates, ads, slang, and tweets that only look academic",
+          "Stress is often implicit, sarcastic, or wrapped in a joke",
+        ],
+      },
+      {
+        heading: "What I did",
+        steps: [
+          [
+            "Collected the tweets",
+            "Scraped 50,400 tweets posted between 1 August 2024 and 31 July 2025 with five keywords: kuliah, matkul, dosen, IPK, and UKT.",
+          ],
+          [
+            "Cleaned the data",
+            "Rules removed duplicates, retweets, other languages, joki ads, promotions, and tweets about school, work, or marriage, and I checked the unclear ones by hand. Slang and repeated letters were normalized, but stopwords stayed, since IndoBERT reads the whole sentence. That left 36,355 tweets.",
+          ],
+          [
+            "Built the labeled set",
+            "Three annotators labeled a 10% sample with written guidelines. About 1,500 of the 3,636 tweets were still irrelevant, which left 2,071 labeled tweets (893 stress, 1,178 non-stress), with a Fleiss' Kappa of 0.8268.",
+          ],
+          [
+            "Compared two models",
+            "A baseline IndoBERT, and one that adds the share of first-person singular pronouns and negative words to its sentence vector. Both were tuned with Optuna over 30 trials, trained with class weights and early stopping, and tested on the same 415 tweets.",
+          ],
+          [
+            "Tested the difference",
+            "McNemar's test checked whether the gap was real, and the better model was run on the 32,719 unlabeled tweets.",
+          ],
+        ],
+      },
+      {
+        heading: "Results",
+        points: [
+          "IndoBERT reached an F1-score of 77.17%, against 74.51% with the LIWC features, a gap just short of significance (p = 0.0518)",
+          "Stress tweets used more first-person singular pronouns and negative words, but word counts can't tell a complaint from a joke",
+          "The model flagged 39.3% of unlabeled tweets as academic stress, from 36.2% in January 2025 to 41.7% in February 2025",
+        ],
+      },
+    ],
+    gallery: [
+      { src: G + "academic-stress-1.jpg", alt: "The first page of the research report" },
+      { src: G + "academic-stress-2.jpg", alt: "IndoBERT with the two LIWC features joined before the final layer" },
+      { src: G + "academic-stress-3.jpg", alt: "Accuracy, precision, recall, and F1-score of both models" },
+      { src: G + "academic-stress-4.jpg", alt: "Confusion matrices of both models on the 415 test tweets" },
+    ],
+    links: [
+      { label: "Research report", href: THESIS },
+      { label: "Write-up", href: PORTFOLIO + "academic-stress-indobert" },
+    ],
+  },
+  {
     id: "omaha-news",
     title: "The Omaha News",
     date: "Sep 2026 to present",
-    type: "Individual, at work",
+    type: "Software",
     role: "Full-stack developer and designer",
     context: "Internal dashboard for the team at Omaha Investments",
     outcome: "90 to 220 articles a day, grouped into stories and ready to share",
@@ -164,7 +239,7 @@ export const projects = [
       "**Ask AI** answers only from its own database, with sources",
     ],
     overview:
-      "The team follows news on Indonesian listed companies every day. The Omaha News brings those articles into one place, keeps track of the companies we cover, and sends the important stories to our WhatsApp groups.",
+      "The team follows news on Indonesian listed companies every day. The Omaha News brings those articles into one place, keeps track of the companies we cover, and turns the important stories into messages for our WhatsApp groups.",
     sections: [
       {
         heading: "The problem",
@@ -209,13 +284,13 @@ export const projects = [
       { src: G + "omaha-news-2.jpg", alt: "The morning briefing with the main companies at the top" },
       { src: G + "omaha-news-3.jpg", alt: "Ask AI answering with numbered sources from the database" },
     ],
-    links: [{ label: "Write-up and demo video", href: PORTFOLIO + "omaha-news" }],
+    links: [{ label: "Write-up", href: PORTFOLIO + "omaha-news" }],
   },
   {
     id: "replyline",
     title: "Replyline",
     date: "Jan 2025 to Dec 2026",
-    type: "Individual",
+    type: "Software",
     role: "Full-stack developer",
     context: "Started during my internship at BPS Kota Kediri",
     outcome: "Replies counted automatically, unclear ones held for a person to review",
@@ -267,13 +342,13 @@ export const projects = [
       { src: G + "replyline-2.jpg", alt: "Creating a survey, with a preview of the message" },
       { src: G + "replyline-3.jpg", alt: "Reviewing a reply the app couldn't read for sure" },
     ],
-    links: [{ label: "Write-up and demo video", href: PORTFOLIO + "replyline" }],
+    links: [{ label: "Write-up", href: PORTFOLIO + "replyline" }],
   },
   {
     id: "squad-tracker",
     title: "Squad Tracker",
     date: "Nov 2026 to present",
-    type: "Individual",
+    type: "Software",
     role: "Designer and Apps Script developer",
     context: "My own tool as a mentor in the BSI Scholarship Unggulan 2026 program",
     outcome: "Twelve awardees in one file, each with their own read-only progress file",
@@ -285,7 +360,7 @@ export const projects = [
       "A file per awardee, **refreshed every 15 minutes**",
     ],
     overview:
-      "As a mentor, I follow twelve awardees through monthly classes, mentoring sessions, reflections, tasks, and quizzes. Squad Tracker keeps all of it in one Google Sheets file, and gives each awardee a read-only file with their own progress, updated every 15 minutes.",
+      "As a mentor, I follow twelve awardees through monthly classes, mentoring sessions, reflections, tasks, and quizzes. Squad Tracker keeps all of it in one Google Sheets file, and gives each awardee a read-only file with their own progress, updated every 15 minutes. The screenshots use made-up names and data.",
     sections: [
       {
         heading: "The problem",
@@ -317,7 +392,6 @@ export const projects = [
         points: [
           "Twelve awardees tracked in one file, refreshed every 15 minutes",
           "A date and time picker in its own menu, so every date is entered the same way",
-          "The demo uses made-up names and data",
         ],
       },
     ],
@@ -329,13 +403,13 @@ export const projects = [
       { src: G + "squad-tracker-2.jpg", alt: "The squad calendar with classes, sessions, and deadlines" },
       { src: G + "squad-tracker-3.jpg", alt: "One awardee's read-only progress file" },
     ],
-    links: [{ label: "Write-up and demo video", href: PORTFOLIO + "squad-tracker" }],
+    links: [{ label: "Write-up", href: PORTFOLIO + "squad-tracker" }],
   },
   {
     id: "epaper-archive",
     title: "E-paper Archive",
     date: "Nov 2026 to Dec 2026",
-    type: "Individual, at work",
+    type: "Software",
     role: "Automation developer",
     context: "Internal tool at Omaha Investments",
     outcome: "117 editions archived, with blank pages caught before upload",
@@ -390,13 +464,13 @@ export const projects = [
       { src: G + "epaper-archive-2.jpg", alt: "The month calendar with a status for each day" },
       { src: G + "epaper-archive-3.jpg", alt: "A completed month saved to Google Drive" },
     ],
-    links: [{ label: "Write-up and demo video", href: PORTFOLIO + "epaper-archive" }],
+    links: [{ label: "Write-up", href: PORTFOLIO + "epaper-archive" }],
   },
   {
     id: "bsi-insight",
     title: "BSI Insight",
     date: "May 2026",
-    type: "Individual, personal project",
+    type: "Software",
     role: "ML and full-stack developer",
     context: "Personal project",
     outcome: "8,927 reviews from 146 branches in one dashboard",
@@ -452,10 +526,10 @@ export const projects = [
     id: "flywise-predict",
     title: "FlyWise Prediction",
     date: "Jun 2025",
-    type: "Course project",
+    type: "Software",
     role: "Data scientist",
     context: "Final project, Machine Learning course",
-    outcome: "Random Forest with a test R² of 0.855, trained on 800,000+ records",
+    outcome: "Random Forest with a test R² of 0.855",
     image: "assets/images/projects/flywise-predict.jpg",
     tags: ["Python", "scikit-learn", "Flask"],
     highlights: [
@@ -464,7 +538,7 @@ export const projects = [
       "**Random Forest**, test R² **0.855**",
     ],
     overview:
-      "FlyWise estimates international flight prices before you book, using a model trained on more than 800,000 flight records.",
+      "FlyWise estimates international flight prices before you book, using a model built from more than 800,000 flight records.",
     sections: [
       {
         heading: "The problem",
@@ -496,7 +570,7 @@ export const projects = [
     id: "hybrid-summarization",
     title: "Hybrid Summarization",
     date: "Jun 2025",
-    type: "Research project",
+    type: "Research",
     role: "Researcher",
     context: "Research project",
     outcome: "ROUGE-1 of 0.448, the best of every variant tested",
@@ -508,7 +582,7 @@ export const projects = [
       "ROUGE-1 **0.448** with TextRank",
     ],
     overview:
-      "Writing abstracts for scientific papers, and testing whether BART-Large and TextRank work better together than either one alone.",
+      "A research project on writing abstracts for scientific papers, testing whether BART-Large and TextRank work better together than either one alone.",
     sections: [
       {
         heading: "The problem",
@@ -542,7 +616,7 @@ export const projects = [
     id: "fake-news-detection",
     title: "Fake News Detection",
     date: "Jan 2025",
-    type: "Course project",
+    type: "Research",
     role: "Data scientist",
     context: "Final project, Data Mining course",
     outcome: "95.7% balanced accuracy with CatBoost",
@@ -553,7 +627,8 @@ export const projects = [
       "954 real and 310 fake articles",
       "**CatBoost**, 95.7% balanced accuracy",
     ],
-    overview: "From scraping news articles to a classifier that tells real news from fake.",
+    overview:
+      "My final project for Data Mining, from scraping news articles to a classifier that tells real news from fake.",
     sections: [
       {
         heading: "The problem",
@@ -598,7 +673,7 @@ export const projects = [
     id: "indonesia-province-clustering",
     title: "Indonesia Province Clustering",
     date: "Jun 2025",
-    type: "Team of five, course project",
+    type: "Analytics",
     role: "Data analyst, then dashboard developer",
     context: "My part was the standardization and K-Means; the dashboard is my own follow-up",
     outcome: "34 provinces grouped into seven development profiles",
@@ -664,7 +739,7 @@ export const projects = [
     id: "ksei-dashboard",
     title: "KSEI Investor Dashboard",
     date: "Jan 2025",
-    type: "Individual, during an internship",
+    type: "Analytics",
     role: "Data analyst and dashboard developer",
     context: "Built during my internship at BPS Kota Kediri",
     outcome: "Four years of PDF reports turned into a dashboard you can explore",
@@ -739,6 +814,7 @@ export const tagColors = {
   CatBoost: "yellow",
   "Google Colab": "yellow",
   Transformers: "pink",
+  IndoBERT: "pink",
   BART: "pink",
   "Speech recognition": "pink",
   "Speech synthesis": "pink",
@@ -747,4 +823,5 @@ export const tagColors = {
 };
 
 // Cards shown before "Load more".
-export const initialCount = 6;
+// Projects per page.
+export const perPage = 6;

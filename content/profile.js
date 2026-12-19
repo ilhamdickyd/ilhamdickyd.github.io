@@ -5,7 +5,7 @@ export const profile = {
   greeting: "Hi, I'm Ilham.",
   photo: "assets/images/profile.jpg",
   about: [
-    "I'm Ilham, a data science graduate from Universitas Airlangga. I'm currently at Omaha Investments, building AI tools for the team. Before that, I researched low-resource speech generation at KAIST.",
+    "I graduated in data science from Universitas Airlangga and now build AI tools for the team at Omaha Investments. Before that, I researched low-resource speech generation at KAIST.",
     "I'm particularly interested in generative AI, and more recently in how it can help with climate and environmental challenges.",
     "In March 2027, I'll start the Apple Developer Academy in Batam.",
   ],
@@ -15,18 +15,15 @@ export const profile = {
 // icon: one of the names in assets/js/icons.js
 export const contact = [
   { icon: "mail", label: "ilham.dicky.darmawan@gmail.com" },
-  { icon: "link", label: "LinkedIn", href: "https://www.linkedin.com/in/ilhamdickyd" },
-  { icon: "link", label: "GitHub", href: "https://github.com/ilhamdickyd" },
-  { icon: "link", label: "Portfolio", href: "https://portfolio-ilham.vercel.app" },
+  { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ilhamdickyd" },
+  { icon: "github", label: "GitHub", href: "https://github.com/ilhamdickyd" },
+  { icon: "globe", label: "Portfolio", href: "https://portfolio-ilham.vercel.app" },
   { icon: "pin", label: "Surabaya, Indonesia" },
 ];
 
 const CV = "https://portfolio-ilham.vercel.app/files/Ilham_Dicky_Darmawan_CV.pdf";
 
-export const resume = [
-  { icon: "file", label: "View CV", href: CV },
-  { icon: "download", label: "Download CV", href: CV, download: true },
-];
+export const resume = [{ icon: "file", label: "View CV", href: CV }];
 
 export const skills = [
   { group: "Languages", items: ["Python", "TypeScript, JavaScript", "SQL", "R"] },
@@ -35,8 +32,8 @@ export const skills = [
     group: "Speech and NLP",
     items: ["Whisper, Qwen3-ASR", "DiffWave, BigVGAN", "IndoBERT, BART", "Word2Vec, TextRank"],
   },
-  { group: "Web and backend", items: ["FastAPI, Flask", "React, Next.js", "Node.js, Express", "PostgreSQL, SQLite"] },
-  { group: "Automation", items: ["Playwright", "Google Drive API", "Google Apps Script", "Git"] },
+  { group: "Web and mobile", items: ["FastAPI, Flask", "React, Next.js", "Node.js, Express", "Flutter, Firebase"] },
+  { group: "Data and tools", items: ["PostgreSQL, SQLite", "Playwright", "Google Apps Script", "Git"] },
 ];
 
 export const leadership = [

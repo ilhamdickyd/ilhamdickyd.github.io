@@ -1,5 +1,8 @@
 // Experience and education, newest first.
 // logo: a file in assets/images/logos/. Without one, the initials of logoName are shown.
+// links: proof for the entry. A link that starts with # opens a page on this site, such as a project.
+
+const SITE = "https://portfolio-ilham.vercel.app";
 
 export const experience = [
   {
@@ -9,8 +12,14 @@ export const experience = [
     logo: "assets/images/logos/omaha.png",
     logoName: "Omaha Investments",
     points: [
-      "Built internal AI tools: Transcriber and The Omaha News",
-      "Automated E-paper Archive with Playwright and Google Drive",
+      "Built Transcriber, which cut transcription errors by up to 45% in internal testing",
+      "Built The Omaha News, an internal dashboard for news on Indonesian listed companies",
+      "Built E-paper Archive, which saves each daily newspaper edition to Google Drive",
+    ],
+    links: [
+      { label: "Transcriber", href: "#projects/transcriber" },
+      { label: "The Omaha News", href: "#projects/omaha-news" },
+      { label: "E-paper Archive", href: "#projects/epaper-archive" },
     ],
   },
   {
@@ -19,7 +28,11 @@ export const experience = [
     date: "Nov 2026 to present",
     logo: "assets/images/logos/bsi-maslahat.png",
     logoName: "BSI",
-    points: ["Mentor 12 awardees in the BSI Scholarship Unggulan 2026 program", "Built Squad Tracker in Google Sheets"],
+    points: [
+      "Mentor 12 awardees in the BSI Scholarship Unggulan 2026 program",
+      "Built Squad Tracker to follow each awardee's monthly progress",
+    ],
+    links: [{ label: "Squad Tracker", href: "#projects/squad-tracker" }],
   },
   {
     role: "Research Intern",
@@ -27,7 +40,14 @@ export const experience = [
     date: "Jul to Aug 2026",
     logo: "assets/images/logos/kaist.png",
     logoName: "KAIST",
-    points: ["Fine-tuned DiffWave for low-resource TTS", "PESQ +36.4% and MCD −28.2% over the pretrained model"],
+    points: [
+      "Fine-tuned a DiffWave vocoder for low-resource text-to-speech",
+      "Improved PESQ by 36.4% and reduced MCD by 28.2% over the pretrained model",
+    ],
+    links: [
+      { label: "DiffWave vs. BigVGAN Vocoder", href: "#projects/diffwave-bigvgan" },
+      { label: "Certificate", href: `${SITE}/images/certifications/KAIX-Internship.jpg` },
+    ],
   },
   {
     role: "Coding Mentor",
@@ -36,6 +56,7 @@ export const experience = [
     logo: "assets/images/logos/timedoor.png",
     logoName: "Timedoor Academy",
     points: ["Mentored 30+ students aged 8 to 17 in Python, JavaScript, and Scratch"],
+    links: [{ label: "Certificate", href: `${SITE}/images/certifications/TimedoorAcademy.jpg` }],
   },
   {
     role: "Automation Intern",
@@ -43,7 +64,14 @@ export const experience = [
     date: "Jan 2025",
     logo: "assets/images/logos/bps.png",
     logoName: "BPS",
-    points: ["Built a WhatsApp survey bot in Node.js", "Built a KSEI investor trends dashboard"],
+    points: [
+      "Started Replyline, a WhatsApp survey bot built with Node.js",
+      "Built a dashboard of new investor trends from KSEI reports",
+    ],
+    links: [
+      { label: "Replyline", href: "#projects/replyline" },
+      { label: "KSEI Investor Dashboard", href: "#projects/ksei-dashboard" },
+    ],
   },
   {
     role: "Vice President",
@@ -52,6 +80,7 @@ export const experience = [
     logo: "assets/images/logos/scolah.png",
     logoName: "SCOLAH",
     points: ["Coordinated 6 departments and 100+ staff across 20+ programs"],
+    links: [{ label: "Certificate", href: `${SITE}/images/certifications/ViceChairman-ScolahUM.jpg` }],
   },
 ];
 
@@ -64,8 +93,9 @@ export const education = [
     logoName: "UNAIR",
     points: [
       "GPA: 3.53/4.00",
+      "Thesis: Academic Stress Classification with IndoBERT",
       "Courses: Machine Learning, Natural Language Processing, Data Mining, Database Systems, Data Visualization",
-      "Vice President, SCOLAH-UNAIR Mengajar",
     ],
+    links: [{ label: "Thesis", href: "#projects/academic-stress-indobert" }],
   },
 ];

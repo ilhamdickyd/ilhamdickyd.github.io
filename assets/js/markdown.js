@@ -2,7 +2,7 @@ import { marked } from "../vendor/marked.esm.js";
 import { esc } from "./utils.js";
 
 /*
- * Markdown for notes and stories, with a few extras:
+ * Markdown for notes, with a few extras:
  *   $x^2$ and $$...$$          LaTeX math (KaTeX, loaded only when a page has math)
  *   [Report](file.pdf)          a PDF on its own line is shown in the page
  *   [Slides](file.docx)         Word, PowerPoint, Excel, LaTeX, ZIP: a file block to open or download

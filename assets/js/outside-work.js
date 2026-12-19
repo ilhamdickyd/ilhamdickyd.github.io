@@ -37,11 +37,7 @@ function draw(root) {
     places,
     (place) => `
     <div class="place">${esc(place.name)}</div>
-    ${
-      place.story
-        ? `<p class="place-story"><a class="page-link" href="#stories/${esc(place.story.slug)}"><span class="emoji" aria-hidden="true">${esc(place.story.icon)}</span><span>${esc(place.story.title)}</span></a></p>`
-        : ""
-    }
+    ${place.note ? `<p class="place-note">${esc(place.note)}</p>` : ""}
     <div class="photos">
       ${each(balance(place.photos, columnCount), (col) => `<div class="photo-col">${each(col.photos, image)}</div>`)}
     </div>`,

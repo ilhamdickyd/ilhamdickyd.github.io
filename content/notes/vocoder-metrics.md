@@ -1,14 +1,12 @@
 A vocoder turns a spectrogram back into audio. During my internship at KAIST I compared a fine-tuned DiffWave vocoder with its pretrained version, and most of the work came down to reading three numbers correctly.
 
-> 💡 Every number below is a comparison with the pretrained model, not with BigVGAN.
-
 ## The three metrics
 
-| Metric | What it measures                                                          | Range                     |
-| ------ | ------------------------------------------------------------------------- | ------------------------- |
-| MCD    | Distance between the mel-cepstra of generated and reference speech, in dB | 0 and up, lower is closer |
-| PESQ   | Predicted perceived quality, from the ITU-T P.862 standard                | about 1 to 4.5            |
-| STOI   | Short-time objective intelligibility                                      | 0 to 1                    |
+| Metric | What it measures                                                          | Range          |
+| ------ | ------------------------------------------------------------------------- | -------------- |
+| MCD    | Distance between the mel-cepstra of generated and reference speech, in dB | 0 and up       |
+| PESQ   | Predicted perceived quality, from the ITU-T P.862 standard                | about 1 to 4.5 |
+| STOI   | Short-time objective intelligibility                                      | 0 to 1         |
 
 MCD compares the spectral shape frame by frame. For one frame with $D$ mel-cepstral coefficients, where $c_d$ comes from the reference and $\hat{c}_d$ from the generated audio:
 

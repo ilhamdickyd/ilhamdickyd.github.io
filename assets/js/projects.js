@@ -1,4 +1,4 @@
-import { projects, tagColors, initialCount } from "../../content/projects.js";
+import { projects, tagColors, perPage } from "../../content/projects.js";
 import { icons } from "./icons.js";
 import { esc, each, withBold } from "./utils.js";
 
@@ -62,20 +62,34 @@ export const projectPage = (p) => `
 
 export const findProject = (id) => projects.find((p) => p.id === id);
 
-export function renderProjects({ gallery, more, section }) {
-  let expanded = false;
+const chevron = (d) =>
+  `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** The gallery, six cards at a time, with page numbers underneath. */
+export function renderProjects({ gallery, pager, section }) {
+  const pageCount = Math.ceil(projects.length / perPage);
+  let page = 1;
 
   const draw = () => {
-    const list = expanded ? projects : projects.slice(0, initialCount);
-    gallery.innerHTML = each(list, card);
-    more.hidden = projects.length <= initialCount;
-    more.textContent = expanded ? "Show less" : `Load ${projects.length - initialCount} more`;
+    const start = (page - 1) * perPage;
+    gallery.innerHTML = each(projects.slice(start, start + perPage), (p, i) => card(p, start + i));
+    pager.hidden = pageCount < 2;
+    pager.innerHTML = `
+      <button type="button" data-page="${page - 1}" aria-label="Previous page"${page === 1 ? " disabled" : ""}>${chevron("M10 3.5L5.5 8l4.5 4.5")}</button>
+      ${Array.from(
+        { length: pageCount },
+        (_, i) =>
+          `<button type="button" data-page="${i + 1}"${i + 1 === page ? ' aria-current="page"' : ""}>${i + 1}</button>`,
+      ).join("")}
+      <button type="button" data-page="${page + 1}" aria-label="Next page"${page === pageCount ? " disabled" : ""}>${chevron("M6 3.5L10.5 8 6 12.5")}</button>`;
   };
 
-  more.addEventListener("click", () => {
-    expanded = !expanded;
+  pager.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-page]");
+    if (!button || button.disabled) return;
+    page = Number(button.dataset.page);
     draw();
-    if (!expanded) section.scrollIntoView();
+    section.scrollIntoView({ block: "start" });
   });
 
   draw();

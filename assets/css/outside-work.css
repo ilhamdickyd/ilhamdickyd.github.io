@@ -102,8 +102,10 @@
   margin-bottom: 4px;
 }
 
-.place-story {
-  display: flex;
-  justify-content: center;
-  margin: -8px 0 20px;
+.place-note {
+  width: min(calc(100% - 48px), 640px);
+  margin: -6px auto 24px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.6;
 }

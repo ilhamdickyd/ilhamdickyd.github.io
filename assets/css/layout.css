@@ -83,12 +83,6 @@
   margin-bottom: 16px;
 }
 
-.section-hint {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin: -6px 0 14px;
-}
-
 .footer {
   margin: 48px 0 64px;
   background: var(--surface);
