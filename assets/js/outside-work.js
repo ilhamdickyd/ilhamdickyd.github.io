@@ -1,4 +1,4 @@
-import { places } from "../../content/outside-work.js";
+import { page, places } from "../../content/outside-work.js";
 import { esc, each } from "./utils.js";
 
 const PHOTO_DIR = "assets/images/outside-work/";
@@ -33,15 +33,17 @@ const image = (p) =>
 
 function draw(root) {
   const columnCount = NARROW.matches ? 2 : 4;
-  root.innerHTML = each(
-    places,
-    (place) => `
+  const intro = `<div class="ow-intro"><h2>${esc(page.heading)}</h2><p>${esc(page.intro)}</p></div>`;
+  root.innerHTML =
+    intro +
+    each(
+      places,
+      (place) => `
     <div class="place">${esc(place.name)}</div>
-    ${place.note ? `<p class="place-note">${esc(place.note)}</p>` : ""}
     <div class="photos">
       ${each(balance(place.photos, columnCount), (col) => `<div class="photo-col">${each(col.photos, image)}</div>`)}
     </div>`,
-  );
+    );
 }
 
 export function renderOutsideWork(root) {

@@ -1,12 +1,17 @@
-// The "Outside work" page: one block per place, with a short note and photos.
+// The "Outside work" page: a short intro, then one block of photos per place.
 // width and height are each photo's pixel size, used to balance the columns.
 
-export const page = { title: "Outside work", icon: "🧭" };
+export const page = {
+  title: "Outside work",
+  icon: "🧭",
+  heading: "Exploring new places",
+  intro:
+    "I like seeing new places and taking photos along the way. I hope Korea is the first of many countries I get to explore.",
+};
 
 export const places = [
   {
     name: "South Korea 🇰🇷",
-    note: "I spent seven weeks in Daejeon in the summer of 2026 for a research internship at KAIST. Outside the lab, I took the train to Seoul and Busan, from Namsan Tower and the Sevit Islands to Haeundae Beach. I hope it's the first of many countries I get to explore.",
     photos: [
       { file: "library.jpg", width: 787, height: 1400 },
       { file: "tower.jpg", width: 1400, height: 934 },

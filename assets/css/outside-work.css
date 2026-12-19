@@ -102,10 +102,22 @@
   margin-bottom: 4px;
 }
 
-.place-note {
-  width: min(calc(100% - 48px), 640px);
-  margin: -6px auto 24px;
-  color: var(--text-soft);
-  font-size: 15px;
+.ow-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+}
+
+.ow-intro h2 {
+  margin: 0 0 10px;
+  color: #529cca;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ow-intro p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
   line-height: 1.6;
 }
