@@ -6,6 +6,7 @@ export const experience = [
     role: "AI Automation & Research Analyst",
     org: "Omaha Investments, Surabaya",
     date: "Sep 2026 to present",
+    logo: "assets/images/logos/omaha.png",
     logoName: "Omaha Investments",
     points: [
       "Built internal AI tools: Transcriber and The Omaha News",
@@ -48,6 +49,7 @@ export const experience = [
     role: "Vice President",
     org: "SCOLAH-UNAIR Mengajar",
     date: "Mar 2024 to Mar 2025",
+    logo: "assets/images/logos/scolah.png",
     logoName: "SCOLAH",
     points: ["Coordinated 6 departments and 100+ staff across 20+ programs"],
   },
