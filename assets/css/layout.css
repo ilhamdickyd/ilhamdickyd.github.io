@@ -6,9 +6,40 @@
   padding: 0 max(24px, 5vw);
 }
 
+/* Cover: the sea photo with the tagline centered on both axes. */
 .cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   height: clamp(150px, 30vh, 280px);
-  background: #5a6f86 url("../images/cover.jpg") center 40% / cover;
+  padding: 0 24px;
+  background: #5a6f86 url("../images/cover.jpg") center / cover;
+  text-align: center;
+}
+
+.cover p {
+  margin: 0;
+  text-shadow: 0 1px 12px rgba(20, 30, 45, 0.45);
+}
+
+.cover-code {
+  color: #f6f6f4;
+  font: 500 clamp(18px, 2.6vw, 32px) / 1.2 var(--font-mono);
+}
+
+.code-keyword {
+  color: #ffb296;
+}
+
+.code-call {
+  color: #b0d8ff;
+}
+
+.cover-sub {
+  color: #e4e9ee;
+  font-size: clamp(13px, 1.3vw, 16px);
 }
 
 .page-title {
