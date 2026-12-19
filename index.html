@@ -19,6 +19,7 @@ h1,h2,h3{margin:0;font-weight:600}
 </style>
 </head>
 <body>
+<div id="home">
 
 <style>
 .cover{height:clamp(150px,30vh,280px);background:#5a6f86 url(img/cover.jpg) center 40%/cover}
@@ -60,18 +61,32 @@ h1,h2,h3{margin:0;font-weight:600}
   <div class="blk" id="resume">
     <h3>Resume</h3>
     <div class="row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3M6 8h4M6 10.5h4"/></svg><a href="https://portfolio-ilham.vercel.app/files/Ilham_Dicky_Darmawan_CV.pdf">View CV</a></div>
+    <div class="row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg><a href="https://portfolio-ilham.vercel.app/files/Ilham_Dicky_Darmawan_CV.pdf" download>Download CV</a></div>
   </div>
   <div class="blk" id="skills">
     <h3>Skills</h3>
     <div class="card">
       <span class="hl" style="background:var(--t-blue)">Languages</span>
       <ul><li>Python</li><li>TypeScript, JavaScript</li><li>SQL</li><li>R</li></ul>
-      <span class="hl" style="background:var(--t-purple)">Machine learning</span>
-      <ul><li>PyTorch</li><li>Hugging Face Transformers</li><li>scikit-learn, Pandas</li></ul>
-      <span class="hl" style="background:var(--t-green)">Speech and NLP</span>
-      <ul><li>Whisper, Qwen3-ASR</li><li>DiffWave, BigVGAN</li><li>IndoBERT, BART</li></ul>
-      <span class="hl" style="background:var(--t-orange)">Web and automation</span>
-      <ul><li>FastAPI, React, Next.js</li><li>Node.js, Playwright</li><li>PostgreSQL, SQLite</li><li>Apps Script</li></ul>
+      <span class="hl" style="background:var(--t-blue)">Machine learning</span>
+      <ul><li>PyTorch</li><li>Hugging Face Transformers</li><li>scikit-learn</li><li>Pandas, NumPy</li></ul>
+      <span class="hl" style="background:var(--t-blue)">Speech and NLP</span>
+      <ul><li>Whisper, Qwen3-ASR</li><li>DiffWave, BigVGAN</li><li>IndoBERT, BART</li><li>Word2Vec, TextRank</li></ul>
+      <span class="hl" style="background:var(--t-blue)">Web and backend</span>
+      <ul><li>FastAPI, Flask</li><li>React, Next.js</li><li>Node.js, Express</li><li>PostgreSQL, SQLite</li></ul>
+      <span class="hl" style="background:var(--t-blue)">Automation</span>
+      <ul><li>Playwright</li><li>Google Drive API</li><li>Google Apps Script</li><li>Git</li></ul>
+    </div>
+  </div>
+  <div class="blk" id="leadership">
+    <h3>Leadership</h3>
+    <div class="card">
+      <span class="hl" style="background:var(--t-green)">Vice President</span>
+      <p>SCOLAH-UNAIR Mengajar<span><br>6 departments, 100+ staff, 20+ programs</span></p>
+      <span class="hl" style="background:var(--t-green)">Scholarship Mentor</span>
+      <p>BSI Maslahat<span><br>12 awardees, Nov 2026 to present</span></p>
+      <span class="hl" style="background:var(--t-green)">Coding Mentor</span>
+      <p>Timedoor Academy<span><br>30+ students aged 8 to 17</span></p>
     </div>
   </div>
   <div class="blk" id="honors">
@@ -101,7 +116,7 @@ h1,h2,h3{margin:0;font-weight:600}
 </style>
 <main>
   <div class="callout">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg>
     <div>
       <h3>About</h3>
       <p>I'm Ilham, a data science graduate from Universitas Airlangga. I'm currently at Omaha Investments, building AI tools for the team. Before that, I researched low-resource speech generation at KAIST.</p>
@@ -161,7 +176,9 @@ h1,h2,h3{margin:0;font-weight:600}
 .pc .nm svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tags span{font-size:12.5px;line-height:1.5;padding:0 6px;border-radius:3px;color:var(--ink)}
-.pc .ds{font-size:13.5px;color:var(--soft);line-height:1.5}
+.pc .bl{margin:0;padding-left:16px;font-size:13.5px;color:var(--soft);line-height:1.5}
+.pc .bl li{padding:1px 0}
+.pc .bl b{color:var(--ink);font-weight:600}
 .pc .dt{font-size:13px;color:var(--mute)}
 .more{margin-top:12px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:8px 6px;border-radius:4px;cursor:pointer;min-height:40px}
 .more:hover{background:var(--hov);color:var(--ink)}
@@ -169,7 +186,7 @@ h1,h2,h3{margin:0;font-weight:600}
 </style>
   <section class="sec" id="projects">
     <h2>Projects</h2>
-    <p class="hint">Click a project to open it.</p>
+    <p class="hint">Open a project for the full details.</p>
     <div class="gal" id="gal"></div>
     <button class="more" id="more" type="button"></button>
   </section>
@@ -194,18 +211,9 @@ h1,h2,h3{margin:0;font-weight:600}
     <div class="xp" style="padding-top:0"><div class="when">Aug 2022 to Nov 2026</div><div><b>Universitas Airlangga</b><div class="org">Bachelor of Science in Data Science</div><ul><li>GPA: 3.53/4.00</li><li>Courses: Machine Learning, Natural Language Processing, Data Mining, Database Systems, Data Visualization</li><li>Vice President, SCOLAH-UNAIR Mengajar</li></ul></div></div>
   </section>
 
-<style>
-.country{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;margin:4px auto 14px;width:min(100%,420px);background:#1e2a3b;border-radius:6px;font-weight:600;font-size:15px;letter-spacing:.02em}
-.mason{columns:3 220px;column-gap:10px}
-.mason figure{margin:0 0 10px;break-inside:avoid}
-.mason img{width:100%;display:block;border-radius:3px}
-.mason figcaption{font-size:13px;color:var(--mute);padding:5px 2px 0}
-</style>
   <section class="sec" id="life">
     <h2>Life</h2>
-    <p style="color:var(--soft);margin:0 0 14px">Places from my time at KAIST, and the trips around it.</p>
-    <div class="country">South Korea</div>
-    <div class="mason" id="mason"></div>
+    <a class="lk" href="#outside-work" id="openLife"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/></svg><span>Outside work</span></a>
   </section>
 
 <style>
@@ -213,6 +221,34 @@ h1,h2,h3{margin:0;font-weight:600}
 </style>
   <div class="foot">Last updated December 2026</div>
 </main>
+</div>
+</div>
+
+<style>
+#lifepage{min-height:100vh}
+.crumb{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-size:14px;color:var(--soft)}
+.crumb a{text-decoration:none;padding:3px 6px;border-radius:4px}
+.crumb a:hover{background:var(--hov)}
+.crumb span{color:var(--mute)}
+.lp-head{max-width:760px;margin:0 auto;padding:64px 24px 8px}
+.lp-head svg{width:52px;height:52px;color:var(--mute)}
+.lp-head h1{font-size:clamp(32px,4vw,40px);font-weight:700;line-height:1.2;margin:14px 0 0}
+.place{display:flex;justify-content:center;align-items:center;min-height:56px;margin:40px auto 22px;width:min(calc(100% - 48px),640px);background:#26354a;border-radius:8px;font-size:16px;font-weight:500}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 12px 72px;align-items:start}
+.photos .col{display:flex;flex-direction:column;gap:12px}
+.photos{align-items:stretch}
+.photos .col img:last-child{flex:1 1 auto;min-height:0;object-fit:cover}
+.photos img{width:100%;height:auto;display:block;border-radius:3px}
+@media(max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="lifepage" hidden>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#life">Ilham Dicky Darmawan</a><span>/</span><a href="#outside-work" aria-current="page">Outside work</a></nav>
+  <div class="lp-head">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5v3h3"/></svg>
+    <h1>Outside work</h1>
+  </div>
+  <div class="place">South Korea 🇰🇷</div>
+  <div class="photos" id="photos"></div>
 </div>
 
 <style>
@@ -321,10 +357,12 @@ const projects=[
   ac:'Code public',l:[['Code','https://github.com/ilhamdickyd/ksei-dashboard'],['Dashboard','https://ksei-dashboard.vercel.app/']]}
 ];
 
+const B={"transcriber": ["Splits recordings at **natural pauses**", "**Qwen3-ASR** transcribes, **Whisper** flags disagreements", "Errors down **14%** in Mandarin and up to **45%** in Indonesian"], "diffwave": ["Fine-tuned from an **LJSpeech** checkpoint", "**4.94 hours** of Indonesian-Korean speech", "PESQ **+36.4%**, MCD **−28.2%**"], "omaha": ["Syncs articles **five times a day**", "Groups articles on one event into a **story**", "**Ask AI** answers only from its own database, with sources"], "replyline": ["Counts \"1\", \"1.\" or \"satu\" as **one answer**", "Unclear replies wait for **review**", "Paced sending with a **daily cap** and opt-out"], "squad": ["Tracks classes, mentoring, tasks, and quizzes **by month**", "**Lateness** from each session's start time", "A file per awardee, **refreshed every 15 minutes**"], "epaper": ["Saves a page only when **three checks** agree", "Retries after **15 min, 1 h, and 3 h**", "**117 editions** archived"], "bsi": ["**8,927 reviews** from **146 branches**", "Fine-tuned **Transformer** for informal Indonesian", "Alerts for **one-star** reviews and spikes"], "flywise": ["**824,019** records, 195,965 duplicates removed", "Five tree-based models compared", "**Random Forest**, test R² **0.855**"], "hybrid": ["**TextRank** picks key sentences for **BART-Large**", "109 NLP articles from ScienceDirect", "ROUGE-1 **0.448** with TextRank"], "fake": ["**Word2Vec** embeddings with **SMOTE**", "954 real and 310 fake articles", "**CatBoost**, 95.7% balanced accuracy"], "cluster": ["BPS data, **2010 to 2023**", "**K-Means**, silhouette peak at seven clusters", "Seven profiles on a **Leaflet** map"], "ksei": ["Figures extracted from **PDF reports**", "Monthly trends, growth, and volatility", "**4.3 million** new investors in 2024"]};
+const bold=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 let shown=6;
 const gal=document.getElementById('gal'),more=document.getElementById('more');
 function draw(){
-  gal.innerHTML=projects.slice(0,shown).map((p,i)=>`<button class="pc" type="button" data-i="${i}"><img src="img/p/${p.k}.jpg" alt="" loading="lazy"><div class="in"><div class="nm">${page}<span>${esc(p.n)}</span></div><div class="tags">${p.tags.map(tag).join('')}</div><div class="ds">${esc(p.one)}</div><div class="dt">${esc(p.d)}</div></div></button>`).join('');
+  gal.innerHTML=projects.slice(0,shown).map((p,i)=>`<button class="pc" type="button" data-i="${i}"><img src="img/p/${p.k}.jpg" alt="" loading="lazy"><div class="in"><div class="nm">${page}<span>${esc(p.n)}</span></div><div class="tags">${p.tags.map(tag).join('')}</div><ul class="bl">${(B[p.k]||[]).map(x=>`<li>${bold(x)}</li>`).join('')}</ul><div class="dt">${esc(p.d)}</div></div></button>`).join('');
   more.hidden=false;
   more.textContent=shown<projects.length?`Load ${projects.length-shown} more`:'Show less';
 }
@@ -356,14 +394,37 @@ const xp=[
 ];
 document.getElementById('xp').innerHTML=xp.map(r=>`<div class="xp"><div class="when">${esc(r[0])}</div><div><b>${esc(r[1])}</b> <div class="org">${esc(r[2])}</div><ul>${r[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
 
-const life=[['tower','N Seoul Tower, Seoul'],['library','KAIST Library, Daejeon'],['pond','KAIST campus, Daejeon'],['sevit','Some Sevit, Han River, Seoul'],['sign','KAIST, Daejeon'],['namsan','Namsan, Seoul'],['park','KAIST campus, Daejeon'],['haeundae','Haeundae, Busan'],['beach','Haeundae Beach, Busan']];
-document.getElementById('mason').innerHTML=life.map(([k,c])=>`<figure><img src="img/life/${k}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 const secs=['research','projects','experience','education','life'].map(id=>document.getElementById(id));
 const toc=document.getElementById('toc');
 toc.innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}" aria-label="${esc(s.querySelector('h2').textContent)}"></a>`).join('')+`<div class="pop">${secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.querySelector('h2').textContent)}</a>`).join('')}</div>`;
 const tocObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>tocObs.observe(s));
+
+const photos=[["library", 787, 1400], ["tower", 1400, 934], ["korail", 1050, 1400], ["pond", 1400, 1050], ["sevit", 1400, 1050], ["sign", 1400, 788], ["hall", 1400, 788], ["haeundae", 1400, 1050], ["namsan", 1400, 934], ["park", 1400, 934], ["beach", 1400, 1050]];
+function layPhotos(){
+  const n=matchMedia('(max-width:900px)').matches?2:4, cols=Array.from({length:n},()=>({h:0,items:[]}));
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  let best=null;
+  for(let t=0;t<3000;t++){
+    const order=t?photos.slice().sort(()=>rnd()-.5):photos;
+    const cs=Array.from({length:n},()=>({h:0,items:[]}));
+    order.forEach(p=>{const c=cs.reduce((a,b)=>b.h<a.h?b:a);c.items.push(p);c.h+=p[2]/p[1];});
+    const spread=Math.max(...cs.map(c=>c.h))-Math.min(...cs.map(c=>c.h));
+    if(!best||spread<best.s)best={s:spread,cs};
+  }
+  cols.splice(0,n,...best.cs);
+  document.getElementById('photos').innerHTML=cols.map(c=>`<div class="col">${c.items.map(([k,w,h])=>`<img src="img/life/${k}.jpg" width="${w}" height="${h}" alt="Photo from South Korea" loading="lazy">`).join('')}</div>`).join('');
+}
+layPhotos(); matchMedia('(max-width:900px)').addEventListener('change',layPhotos);
+const home=document.getElementById('home'),lp=document.getElementById('lifepage');
+function route(){
+  const life=location.hash==='#outside-work';
+  home.hidden=life; lp.hidden=!life; toc.style.visibility=life?'hidden':'';
+  if(life){scrollTo(0,0);document.title='Outside work';}
+  else{document.title='Ilham Dicky Darmawan';if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView();}}
+}
+addEventListener('hashchange',route); route();
 }
 </script>
 </body>
