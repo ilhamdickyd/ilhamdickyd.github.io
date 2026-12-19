@@ -1,6 +1,6 @@
 // Projects, in display order. The same facts as the portfolio write-ups, shorter and more technical.
 // highlights: card bullets, **text** renders bold.
-// sections: shown in the project window in this order: The problem, What I did, Results, Reflection.
+// sections: shown in the project window in this order: The problem, What I did, Results.
 //   Each section has text, points (a bullet list), steps ([label, text] pairs, numbered), or a mix.
 // gallery: images shown at the end of the project window.
 
@@ -41,11 +41,11 @@ export const projects = [
         heading: "What I did",
         steps: [
           [
-            "Tested before choosing",
+            "Compared four models",
             "Ran four models on a Mandarin interview with human subtitles. Their error rates were almost the same, 12.7% to 13.1%, so accuracy alone couldn't decide.",
           ],
           [
-            "Picked a second opinion, not a second winner",
+            "Chose Whisper as the second model",
             "What mattered was whether a second model writes something different when the first is wrong. Whisper caught 40% of Qwen3-ASR's mistakes; another Mandarin model caught only 11 to 13%.",
           ],
           [
@@ -53,8 +53,12 @@ export const projects = [
             "Recordings are cut at natural pauses, Qwen3-ASR writes the transcript, Whisper transcribes the same passages, and every line where they disagree is marked. Claude then fixes names and terms using a glossary, and every correction can be undone.",
           ],
           [
-            "Fixed language switching",
+            "Detected language per segment",
             "The first public expose, an English presentation with a Korean Q&A, came out entirely as Indonesian. With language detected per segment, disagreement on those parts dropped from 87% to 5%.",
+          ],
+          [
+            "Kept the faster settings",
+            "Full-precision models and longer audio chunks made no measurable difference, so I kept the faster settings.",
           ],
         ],
       },
@@ -64,10 +68,6 @@ export const projects = [
           "14% fewer errors in Mandarin and up to 45% fewer in Indonesian than a single model, in internal testing",
           "The speech models run locally, so recordings never leave the machine",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "I expected full-precision models and longer audio chunks to help. Measured, they made no difference, so the faster settings stayed. Since then I try to measure before I decide.",
       },
     ],
     gallery: [
@@ -109,6 +109,10 @@ export const projects = [
         heading: "What I did",
         steps: [
           [
+            "Studied the model",
+            "Before training, I worked through the math, following how the input moves through each equation, to see where the architecture could be changed.",
+          ],
+          [
             "Prepared the data",
             "2,009 audio files split into 1,607 for training, 200 for validation, and 202 for testing, with a mel-spectrogram computed for each.",
           ],
@@ -133,10 +137,6 @@ export const projects = [
           "PESQ 1.701 → 2.320 (+36.4%), STOI 0.872 → 0.925",
           "A vocoder trained on English doesn't carry over to another language on its own, but a little fine-tuning closes much of the gap",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "Most of my time went into the math, following how the input moves through each equation. It was slow, but it gave me a much clearer picture of how the architecture works and where it could be changed.",
       },
     ],
     gallery: [
@@ -183,7 +183,7 @@ export const projects = [
             "The app copies the sheet into its own database five times a day and never writes back to it.",
           ],
           [
-            "Designed for the morning read",
+            "Designed the layout",
             "After trying and dropping several directions, I laid it out like a newspaper: our companies on the front page, the rest of the market inside, and pages that stay useful on quiet days instead of filling with empty boxes.",
           ],
           [
@@ -191,7 +191,7 @@ export const projects = [
             "Related articles from different outlets become one story, and the WhatsApp Digest turns each story into a message ready to send.",
           ],
           [
-            "Added answers that cite their sources",
+            "Added Ask AI",
             "Ask AI answers only from articles in the database, searches all of them when it needs to, and backs each answer with numbered sources. Anything cited from outside that data is dropped.",
           ],
         ],
@@ -202,10 +202,6 @@ export const projects = [
           "A morning briefing and a ready-to-send digest for the research team",
           "Reachable only through a private network, with a daily database backup",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "Most of the work turned out to be deciding what to leave out. A dashboard can show everything; the useful one shows what the team actually reads.",
       },
     ],
     gallery: [
@@ -241,7 +237,7 @@ export const projects = [
         heading: "What I did",
         steps: [
           [
-            "Started small",
+            "Built the first version",
             "The first version sent the invitation and read replies of 1 or 2. It worked, but its summary could say three people hadn't answered while the list showed none, and any reply other than yes or no was lost.",
           ],
           [
@@ -249,11 +245,11 @@ export const projects = [
             "Each survey has its own message and two to nine answers, each with its own thank-you.",
           ],
           [
-            "Counted only what's clear",
+            "Counted clear replies only",
             'A reply that clearly points to one answer is counted, whether it\'s "1", "1.", or the word "satu". Anything unclear waits under Needs a look instead of being guessed.',
           ],
           [
-            "Sent politely",
+            "Paced the sending",
             'Messages go out one at a time, a few seconds apart, only during sending hours and up to a daily limit. Anyone who replies "stop" is never messaged again.',
           ],
         ],
@@ -264,10 +260,6 @@ export const projects = [
           "Every count comes from one definition, and a test checks each number against its list",
           "Unclear replies go to a person instead of a guess",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "A number on the screen has to match the list behind it. And when a reply could mean two things, it's better to ask a person than to let the code decide.",
       },
     ],
     gallery: [
@@ -303,20 +295,20 @@ export const projects = [
         heading: "What I did",
         steps: [
           [
-            "One view per month",
+            "Built a monthly dashboard",
             "The dashboard shows every awardee and every activity for the month, marked done, late, missed, or pending. Ticking a month updates every tab.",
           ],
           [
-            "Lateness from the schedule",
+            "Worked out lateness",
             "The calendar is built from the schedule, and attendance records the arrival time, so lateness is worked out from each session's start time.",
           ],
           [
-            "A tracker that checks itself",
+            "Added data checks",
             "Several sources mean small mistakes pile up quietly, so it names what needs a look. A replacement task is matched to the missed session by date, a date without a time turns red, and an awardee who withdraws stays on the roster, struck through.",
           ],
           [
-            "A file for each awardee",
-            "Each one sees only their own progress and the squad's schedule, with squadmates listed without IDs or contacts. It also works on a phone.",
+            "Made a file for each awardee",
+            "Each one sees only their own progress and the squad's schedule, with squadmates listed without IDs or contacts. My file holds student IDs and contacts; theirs don't. It also works on a phone.",
           ],
         ],
       },
@@ -325,11 +317,8 @@ export const projects = [
         points: [
           "Twelve awardees tracked in one file, refreshed every 15 minutes",
           "A date and time picker in its own menu, so every date is entered the same way",
+          "The demo uses made-up names and data",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "Privacy had to be part of the design from the start. My file holds student IDs and contacts; the files the awardees see don't. The demo uses made-up names and data throughout.",
       },
     ],
     gallery: [
@@ -373,24 +362,27 @@ export const projects = [
         heading: "What I did",
         steps: [
           [
-            "Made it work first",
+            "Built the first version",
             "The first version archived 117 editions dated June to December 2026, but grew into five services for one daily task.",
           ],
-          ["Simplified it", "I turned it into a single process, with the month's calendar as the main screen."],
           [
-            "Made saving strict",
+            "Rebuilt it as one process",
+            "I turned it into a single process, with the month's calendar as the main screen.",
+          ],
+          [
+            "Checked every page before saving",
             "A page is saved only when the page counter, the loaded image, and a pixel check all agree. An edition that stays blank fails instead of being uploaded.",
           ],
-          ["Let it recover on its own", "Failed editions try again after 15 minutes, an hour, and three hours."],
+          ["Added retries", "Failed editions try again after 15 minutes, an hour, and three hours."],
+          [
+            "Removed a check that only cost time",
+            "A second check that downloaded every PDF again added nothing once the first was reliable, so I took it out. Its similarity measure stayed: it tells a page caught mid-turn from two dense pages of legal notices.",
+          ],
         ],
       },
       {
         heading: "Results",
         points: ["117 editions archived", "Blank pages caught before upload instead of discovered later"],
-      },
-      {
-        heading: "Reflection",
-        text: "At one point I added a second check that downloaded every PDF again to verify it. Once the first check was reliable, it only cost time, so I took it out. One idea from it stayed: measuring how much of a page is identical is how the app tells a page caught mid-turn from two dense pages of legal notices.",
       },
     ],
     gallery: [
@@ -435,7 +427,7 @@ export const projects = [
             "Scraped them branch by branch into PostgreSQL, with sync timing treated as a core design decision.",
           ],
           [
-            "Taught the model the language",
+            "Fine-tuned the model",
             "Fine-tuned a Transformer on domain data to label sentiment and topics such as service, facilities, queues, and digital banking, and checked it against star ratings.",
           ],
           [
@@ -447,10 +439,6 @@ export const projects = [
       {
         heading: "Results",
         points: ["8,927 reviews from 146 branches labelled and searchable in one place"],
-      },
-      {
-        heading: "Reflection",
-        text: "Building it end to end on my own showed me how much complexity lives between the layers. A scraper that works can still fail on timing, and a model that looks accurate still needs calibrating on real data.",
       },
     ],
     gallery: [
@@ -495,11 +483,10 @@ export const projects = [
       },
       {
         heading: "Results",
-        points: ["Random Forest with default settings did best, with a test R² of 0.855"],
-      },
-      {
-        heading: "Reflection",
-        text: "Tuning made things worse: Random Forest and ExtraTrees both scored lower after tuning than with their defaults. A good reminder to measure before assuming more effort means a better model.",
+        points: [
+          "Random Forest with default settings did best, with a test R² of 0.855",
+          "Tuning lowered the scores of Random Forest and ExtraTrees, so the default settings stayed",
+        ],
       },
     ],
     gallery: [],
@@ -536,7 +523,7 @@ export const projects = [
             "Combined the two approaches",
             "TextRank picks the key sentences as a guide, a fine-tuned BART-Large writes an abstract, and the two are passed through BART again. Each result is scored with ROUGE against the paper's real abstract.",
           ],
-          ["Tried a heavier option", "A HierGNN variant added a document hierarchy on top."],
+          ["Tested HierGNN", "A HierGNN variant added a document hierarchy on top."],
         ],
       },
       {
@@ -546,10 +533,6 @@ export const projects = [
           "Adding TextRank reached 0.448, with ROUGE-2 0.114 and ROUGE-L 0.211",
           "HierGNN scored lower on every metric",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "The more complex option isn't always the better one. HierGNN added a hierarchy this dataset didn't seem to need, while the simpler TextRank guide helped.",
       },
     ],
     gallery: [],
@@ -598,11 +581,8 @@ export const projects = [
         points: [
           "CatBoost 95.7% balanced accuracy, against 91.9% for Random Forest and 87.6% for SVM",
           "36 of 39 fake articles caught, with one real article wrongly flagged",
+          "Most errors came from satire read as real, non-English headlines, and sensational but legitimate stories flagged as fake",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "The mistakes were the most interesting part. Satire was sometimes read as real, non-English headlines confused the model, and sensational but legitimate stories were flagged as fake. Those are hard cases for human readers too.",
       },
     ],
     gallery: [],
@@ -652,7 +632,7 @@ export const projects = [
             "The Elbow Method pointed to three; the silhouette score peaked at 0.423 for seven, so we went with seven.",
           ],
           [
-            "Put it on a map",
+            "Built the dashboard",
             "My follow-up dashboard has an interactive map, charts for each cluster, and a national trend line. The map file was big enough to need Git LFS.",
           ],
         ],
@@ -665,10 +645,6 @@ export const projects = [
           "Kalimantan Utara has a lower HDI than its poverty rate would suggest",
           "The lowest-spending provinces are the most exposed when inflation rises",
         ],
-      },
-      {
-        heading: "Reflection",
-        text: "What taught me the most came after the analysis: connecting five messy datasets to one province map and getting it live as a working site.",
       },
     ],
     gallery: [
