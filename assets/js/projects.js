@@ -27,8 +27,9 @@ export const projectPage = (p) => `
     <h1 class="project-title">${esc(p.title)}</h1>
     <dl class="props project-props">
       ${property("Timeline", esc(p.date))}
-      ${property("Context", esc(p.context))}
+      ${property("Type", p.type && esc(p.type))}
       ${property("Role", p.role && esc(p.role))}
+      ${property("Context", esc(p.context))}
       ${property("Outcome", esc(p.outcome))}
       ${property("Stack", `<div class="tags">${each(p.tags, tag)}</div>`)}
       ${property("Links", p.links.length && `<div class="assets">${each(p.links, assetLink)}</div>`)}
@@ -41,6 +42,11 @@ export const projectPage = (p) => `
         <h2>${esc(s.heading)}</h2>
         ${s.text ? `<p>${esc(s.text)}</p>` : ""}
         ${s.points ? `<ul>${each(s.points, (x) => `<li>${esc(x)}</li>`)}</ul>` : ""}
+        ${
+          s.steps
+            ? `<ol class="steps">${each(s.steps, ([label, text]) => `<li><b>${esc(label)}.</b> ${esc(text)}</li>`)}</ol>`
+            : ""
+        }
       </section>`,
     )}
     ${

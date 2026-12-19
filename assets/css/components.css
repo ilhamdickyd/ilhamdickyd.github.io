@@ -604,6 +604,27 @@
   line-height: 1.6;
 }
 
+.project-section .steps {
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.project-section .steps li::marker {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.project-section .steps b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.project-section .steps li + li {
+  margin-top: 10px;
+}
+
 .project-section li + li {
   margin-top: 4px;
 }
