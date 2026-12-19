@@ -17,7 +17,7 @@ All text lives in `content/`. Edit a file there, commit, and push; the site upda
 ## Adding things
 
 - **Project**: add an image to `assets/images/projects/`, then an entry to `content/projects.js`.
-- **Logo**: add a square PNG to `assets/images/logos/` with the name used in `content/experience.js`. Until a file exists, the initials are shown.
+- **Logo**: add a square PNG to `assets/images/logos/` and set `logo` on the entry in `content/experience.js`. Without one, the initials of `logoName` are shown.
 - **Photo**: add a JPEG to `assets/images/outside-work/`, then an entry with its width and height to `content/outside-work.js`.
 
 ## Structure
