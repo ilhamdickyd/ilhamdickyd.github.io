@@ -1,22 +1,26 @@
 # ilhamdickyd.github.io
 
-One-page profile: research, projects, experience, and photos. Plain HTML, CSS, and JavaScript modules, served by GitHub Pages. No build step.
+One-page profile: research, projects, notes, experience, and photos. Plain HTML, CSS, and JavaScript modules, served by GitHub Pages. No build step.
 
 ## Editing content
 
 All text lives in `content/`. Edit a file there, commit, and push; the site updates in about a minute.
 
-| What to change                                             | File                      |
-| ---------------------------------------------------------- | ------------------------- |
-| Name, About, contact, CV links, skills, leadership, honors | `content/profile.js`      |
-| Research entries and the results table                     | `content/research.js`     |
-| Project cards and their side panels                        | `content/projects.js`     |
-| Experience and education                                   | `content/experience.js`   |
-| Photos on the Outside work page                            | `content/outside-work.js` |
+| What to change                                             | File                                                 |
+| ---------------------------------------------------------- | ---------------------------------------------------- |
+| Name, About, contact, CV links, skills, leadership, honors | `content/profile.js`                                 |
+| Research entries and the results table                     | `content/research.js`                                |
+| Project cards and project pages                            | `content/projects.js`                                |
+| Learning notes (the Notes table)                           | `content/notes.js` and `content/notes/*.md`          |
+| Experience and education                                   | `content/experience.js`                              |
+| Outside work page: stories and photos                      | `content/outside-work.js` and `content/stories/*.md` |
 
 ## Adding things
 
-- **Project**: add an image to `assets/images/projects/`, then an entry to `content/projects.js`.
+- **Note**: write `content/notes/<slug>.md` in Markdown (headings, lists, tables, code, and images all work), then add an entry with the same slug to `content/notes.js`. It opens at `#notes/<slug>`.
+- **Image in a note**: put it in `assets/images/notes/` and write `![Description](assets/images/notes/file.jpg)`.
+- **Story**: write `content/stories/<slug>.md` and set `story` on the place in `content/outside-work.js`. It opens at `#stories/<slug>`.
+- **Project**: add a cover to `assets/images/projects/`, gallery images to `assets/images/projects/gallery/`, then an entry to `content/projects.js` with its properties, overview, and sections (Background, How It Works, Challenges, Results or Key Features, What I Learned). A project opens in a centered window, and as a full page at `#projects/<id>`.
 - **Logo**: add a square PNG to `assets/images/logos/` and set `logo` on the entry in `content/experience.js`. Without one, the initials of `logoName` are shown.
 - **Photo**: add a JPEG to `assets/images/outside-work/`, then an entry with its width and height to `content/outside-work.js`.
 
@@ -24,15 +28,16 @@ All text lives in `content/`. Edit a file there, commit, and push; the site upda
 
 ```
 index.html            Page shell
-content/              Text and data
-assets/css/           tokens, base, layout, components, outside-work
+content/              Text and data (notes/ and stories/ hold Markdown pages)
+assets/css/           tokens, base, layout, components, outside-work, doc-page
 assets/js/            main.js wires the modules together; one module per part of the page
-assets/images/        cover, profile photo, project images, logos, photos
+assets/vendor/        marked, the Markdown parser (MIT); not edited
+assets/images/        cover, profile photo, projects, notes, logos, outside-work photos
 ```
 
 ## Running locally
 
-ES modules need a local server:
+ES modules and Markdown pages need a local server:
 
 ```
 python3 -m http.server

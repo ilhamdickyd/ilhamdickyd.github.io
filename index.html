@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
     <link rel="stylesheet" href="assets/css/outside-work.css" />
+    <link rel="stylesheet" href="assets/css/doc-page.css" />
     <script type="module" src="assets/js/main.js"></script>
   </head>
   <body>
@@ -51,6 +52,12 @@
             <button class="more" id="more" type="button"></button>
           </section>
 
+          <section class="section" id="notes">
+            <h2>Notes</h2>
+            <p class="section-hint">What I'm learning, written down as I go.</p>
+            <div id="notes-list"></div>
+          </section>
+
           <section class="section" id="experience">
             <h2>Experience</h2>
             <div id="experience-list"></div>
@@ -64,10 +71,7 @@
           <section class="section" id="life">
             <h2>Life</h2>
             <a class="page-link" href="#outside-work">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-                <path d="M4 1.5h5l3 3v10H4z" />
-                <path d="M9 1.5v3h3" />
-              </svg>
+              <span class="emoji" aria-hidden="true">🧭</span>
               <span>Outside work</span>
             </a>
           </section>
@@ -85,22 +89,33 @@
         <a href="#outside-work" aria-current="page">Outside work</a>
       </nav>
       <div class="subpage-head">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-          <path d="M4 1.5h5l3 3v10H4z" />
-          <path d="M9 1.5v3h3" />
-        </svg>
+        <div class="doc-icon" aria-hidden="true">🧭</div>
         <h1>Outside work</h1>
       </div>
       <div id="outside-work-photos"></div>
     </div>
 
+    <!-- Subpage: a note or a story, rendered from Markdown -->
+    <div class="subpage" id="doc-page" hidden></div>
+
     <nav class="outline" id="outline" aria-label="On this page"></nav>
 
-    <!-- Project side panel -->
+    <!-- Project window (center peek) -->
     <div class="peek-dim" id="peek-dim"></div>
-    <aside class="peek" id="peek" role="dialog" aria-modal="true" aria-label="Project details" hidden>
-      <div class="peek-bar"><button type="button" id="peek-close" aria-label="Close">×</button></div>
+    <div class="peek" id="peek" role="dialog" aria-modal="true" aria-label="Project details" hidden>
+      <div class="peek-bar">
+        <button type="button" id="peek-expand" aria-label="Open as full page" title="Open as full page">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" />
+          </svg>
+        </button>
+        <button type="button" id="peek-close" aria-label="Close" title="Close">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      </div>
       <div class="peek-body" id="peek-body"></div>
-    </aside>
+    </div>
   </body>
 </html>

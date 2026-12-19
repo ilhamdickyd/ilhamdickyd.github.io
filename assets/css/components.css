@@ -409,13 +409,17 @@
   padding: 2px 0;
 }
 
-/* Side peek */
+/* Project window: centered, like Notion's center peek */
+.no-scroll {
+  overflow: hidden;
+}
+
 .peek-dim {
   position: fixed;
   inset: 0;
   z-index: 40;
   display: none;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .peek-dim.is-open {
@@ -424,42 +428,52 @@
 
 .peek {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  top: 5vh;
+  left: 50%;
   z-index: 41;
-  width: min(720px, 100%);
-  overflow-y: auto;
-  background: var(--bg);
-  border-left: 1px solid var(--line);
-  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
-  transform: translateX(100%);
-  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  width: min(980px, calc(100% - 32px));
+  height: 90vh;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
 }
 
 .peek.is-open {
-  transform: none;
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .peek-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
-  justify-content: flex-end;
-  padding: 8px;
-  background: var(--bg);
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
 .peek-bar button {
-  min-width: 44px;
-  min-height: 40px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
   background: none;
   border: 0;
   border-radius: 4px;
   color: var(--text-muted);
-  font-size: 22px;
   cursor: pointer;
+}
+
+.peek-bar button svg {
+  width: 16px;
+  height: 16px;
 }
 
 .peek-bar button:hover {
@@ -468,24 +482,21 @@
 }
 
 .peek-body {
-  padding: 0 clamp(20px, 5vw, 56px) 48px;
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
 }
 
-.peek-body > img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 4px;
-  background: #fff;
+@media (max-width: 640px) {
+  .peek {
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
 }
 
-.peek-body h2 {
-  margin: 20px 0 16px;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
+/* Notion page properties */
 .props {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
@@ -504,12 +515,170 @@
   margin: 0;
 }
 
-.peek-body h3 {
-  margin: 20px 0 6px;
-  font-size: 18px;
+/* Project page (inside the window and as a full page) */
+.project-cover {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 30vh, 280px);
+  object-fit: cover;
+  object-position: top;
+  background: #fff;
 }
 
-.peek-body p {
-  margin: 0;
+.project-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 5vw, 48px) 64px;
+}
+
+.project-title {
+  margin: 0 0 18px;
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.project-props {
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px 14px;
+  font-size: 14.5px;
+}
+
+.project-props dd {
   color: var(--text-soft);
+}
+
+.assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.asset:hover {
+  background: var(--hover);
+}
+
+.asset svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+.project-overview {
+  margin: 20px 0 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.project-section h2 {
+  margin: 30px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+}
+
+.project-section p {
+  margin: 0 0 8px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.project-section ul {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.project-section li + li {
+  margin-top: 4px;
+}
+
+.project-figure {
+  margin: 14px 0 0;
+}
+
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.project-figure figcaption {
+  padding-top: 6px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.project-full {
+  min-height: 100vh;
+}
+
+/* Emoji page icon, as Notion shows next to a page title */
+.emoji {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* Notes database (Notion table view) */
+.db {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.db th,
+.db td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.db th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.db th:first-child,
+.db td:first-child {
+  width: 62%;
+}
+
+.db tbody tr:hover {
+  background: var(--hover);
+}
+
+.db-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+}
+
+.db-date {
+  color: var(--text-muted);
+  white-space: nowrap;
 }

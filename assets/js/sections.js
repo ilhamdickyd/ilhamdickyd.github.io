@@ -10,7 +10,7 @@ const NAV = [
   ["Experience", "#experience"],
   ["Education", "#education"],
   ["Resume", "#resume"],
-  ["Skills", "#skills"],
+  ["Notes", "#notes"],
   ["Honors", "#honors"],
   ["Life", "#life"],
 ];

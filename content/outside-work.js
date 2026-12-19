@@ -1,9 +1,13 @@
-// Photos on the "Outside work" page, grouped by place.
-// width and height are the image's pixel size, used to balance the columns.
+// The "Outside work" page: one block per place, each with an optional story and photos.
+// story: a Markdown file in content/stories/, opened as its own page.
+// width and height are each photo's pixel size, used to balance the columns.
+
+export const page = { title: "Outside work", icon: "🧭" };
 
 export const places = [
   {
     name: "South Korea 🇰🇷",
+    story: { slug: "korea-2026", title: "Seven weeks at KAIST", icon: "✈️" },
     photos: [
       { file: "library.jpg", width: 787, height: 1400 },
       { file: "tower.jpg", width: 1400, height: 934 },
