@@ -105,3 +105,102 @@
 .doc-loading {
   color: var(--text-muted);
 }
+
+/* Figures, embeds, files, callouts, and math inside notes */
+.doc-body .figure,
+.doc-body .embed {
+  margin: 18px 0 0;
+}
+
+.doc-body figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.embed iframe,
+.embed video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.embed-pdf iframe {
+  height: min(80vh, 900px);
+}
+
+.embed-video iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #000;
+}
+
+.file-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none !important;
+}
+
+.file-block:hover {
+  background: var(--surface-raised);
+}
+
+.file-block svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.file-name {
+  font-weight: 500;
+}
+
+.file-type {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.callout-note {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--surface-raised);
+}
+
+.callout-note p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.callout-icon {
+  flex: none;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.math-block {
+  margin-top: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.doc-body .katex {
+  color: var(--text);
+  font-size: 1.08em;
+}

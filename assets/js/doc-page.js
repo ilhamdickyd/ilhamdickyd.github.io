@@ -1,4 +1,4 @@
-import { marked } from "../vendor/marked.esm.js";
+import { renderMarkdown } from "./markdown.js";
 import { esc, each } from "./utils.js";
 
 /**
@@ -21,13 +21,7 @@ export async function renderDocPage(root, { crumbs, icon, title, props = [], fil
   try {
     const response = await fetch(file);
     if (!response.ok) throw new Error(response.status);
-    body.innerHTML = marked.parse(await response.text());
-    body.querySelectorAll("img").forEach((img) => (img.loading = "lazy"));
-    body.querySelectorAll("table").forEach((table) => {
-      table.classList.add("table");
-      table.insertAdjacentHTML("beforebegin", '<div class="table-wrap"></div>');
-      table.previousElementSibling.append(table);
-    });
+    await renderMarkdown(body, await response.text());
   } catch {
     body.innerHTML = `<p class="doc-loading">This page could not be loaded. <a class="u-link" href="#">Back to the profile</a></p>`;
   }
