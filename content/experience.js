@@ -98,4 +98,16 @@ export const education = [
     ],
     links: [{ label: "Thesis", href: "#projects/academic-stress-indobert" }],
   },
+  {
+    role: "Sungkyunkwan University (SKKU)",
+    org: "Virtual Short Program in Artificial Intelligence",
+    date: "Sep to Dec 2026",
+    logo: "assets/images/logos/skku.png",
+    logoName: "SKKU",
+    points: ["Completed two credit-bearing online courses: Mathematics for AI: Beginner, and AI and Storytelling"],
+    links: [
+      { label: "Mathematics for AI", href: `${SITE}/images/certifications/SKKU-Mathematics-for-AI.jpg` },
+      { label: "AI and Storytelling", href: `${SITE}/images/certifications/SKKU-AI-and-Storytelling.jpg` },
+    ],
+  },
 ];
