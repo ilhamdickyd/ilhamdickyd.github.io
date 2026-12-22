@@ -70,7 +70,6 @@ export const experience = [
     ],
     links: [
       { label: "Replyline", href: "#projects/replyline" },
-      { label: "KSEI Dashboard", href: "#projects/ksei-dashboard" },
     ],
   },
   {

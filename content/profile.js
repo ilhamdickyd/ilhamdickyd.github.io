@@ -30,7 +30,7 @@ export const skills = [
   { group: "Machine learning", items: ["PyTorch", "Hugging Face Transformers", "scikit-learn", "Pandas, NumPy"] },
   {
     group: "Speech and NLP",
-    items: ["Whisper, Qwen3-ASR", "DiffWave, BigVGAN", "IndoBERT, BART", "Word2Vec, TextRank"],
+    items: ["Whisper, Qwen3-ASR", "DiffWave, BigVGAN", "IndoBERT, Word2Vec"],
   },
   { group: "Web and mobile", items: ["FastAPI, Flask", "React, Next.js", "Node.js, Express", "Flutter, Firebase"] },
   { group: "Data and tools", items: ["PostgreSQL, SQLite", "Playwright", "Google Apps Script", "Git"] },
