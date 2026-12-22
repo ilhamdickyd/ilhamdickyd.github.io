@@ -76,13 +76,16 @@ export const projects = [
     gallery: [
       {
         src: G + "transcriber-1.jpg",
-        alt: "A transcript page with the waveform, where blue marks show the lines to listen to",
+        alt: "The front page of Transcriber",
       },
       {
         src: G + "transcriber-2.jpg",
+        alt: "A transcript page with the waveform, where blue marks show the lines to listen to",
+      },
+      {
+        src: G + "transcriber-3.jpg",
         alt: "Marked lines with Whisper's version and Claude's corrections next to the translation",
       },
-      { src: G + "transcriber-3.jpg", alt: "The front page of Transcriber" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "transcriber" }],
   },
@@ -281,7 +284,7 @@ export const projects = [
     gallery: [
       { src: G + "omaha-news-1.jpg", alt: "The sign-in page, laid out like a newspaper front page" },
       { src: G + "omaha-news-2.jpg", alt: "The morning briefing with the main companies at the top" },
-      { src: G + "omaha-news-3.jpg", alt: "Ask AI answering with numbered sources from the database" },
+      { src: G + "omaha-news-3.jpg", alt: "Insights, with the tone of the news on the main companies" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "omaha-news" }],
   },
@@ -337,9 +340,10 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "replyline-1.jpg", alt: "A survey page while invitations are being sent" },
-      { src: G + "replyline-2.jpg", alt: "Creating a survey, with a preview of the message" },
-      { src: G + "replyline-3.jpg", alt: "Reviewing a reply the app couldn't read for sure" },
+      { src: G + "replyline-1.jpg", alt: "The front page of Replyline" },
+      { src: G + "replyline-2.jpg", alt: "A survey page with its answers so far" },
+      { src: G + "replyline-3.jpg", alt: "Creating a survey, with a preview of the message" },
+      { src: G + "replyline-4.jpg", alt: "Reviewing a reply the app couldn't read for sure" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "replyline" }],
   },
