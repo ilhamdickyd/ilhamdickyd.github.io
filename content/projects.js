@@ -519,9 +519,9 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "bsi-insight-1.jpg", alt: "The main dashboard with ratings, sentiment, and alerts" },
-      { src: G + "bsi-insight-2.jpg", alt: "Reviews with the most discussed topics" },
-      { src: G + "bsi-insight-3.jpg", alt: "Sentiment trend with topics and keywords" },
+      { src: G + "bsi-insight-1.jpg", alt: "Reviews with the most discussed topics" },
+      { src: G + "bsi-insight-2.jpg", alt: "Sentiment trend with topics and keywords" },
+      { src: G + "bsi-insight-3.jpg", alt: "Branch comparison by office type and by city or regency" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "bsi-insight" }],
   },
