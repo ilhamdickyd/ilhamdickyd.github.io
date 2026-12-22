@@ -2,7 +2,7 @@ import { profile } from "../../content/profile.js";
 import { experience, education } from "../../content/experience.js";
 import { renderSidebar, keepSidebarInView } from "./sidebar.js";
 import { renderIntro, renderResearch, renderFooter } from "./sections.js";
-import { renderProjects, createPeek, exportRows, findProject, projectPage } from "./projects.js";
+import { renderProjects, createPeek, findProject, projectPage } from "./projects.js";
 import { renderTimeline } from "./timeline.js";
 import { renderOutsideWork } from "./outside-work.js";
 import { renderNotes, findNote } from "./notes.js";
@@ -88,6 +88,3 @@ startRouter({
     },
   },
 });
-
-// Lets the Claude artifact viewer export the project list. Ignored elsewhere.
-window.addEventListener("claude:export", (e) => e.detail.setRows("#gallery", exportRows()));

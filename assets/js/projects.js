@@ -143,15 +143,3 @@ export function createPeek({ panel, dim, body, close, expand }) {
 
   return { show, hide };
 }
-
-/** Rows for the artifact viewer's export. */
-export const exportRows = () =>
-  projects.map((p) => ({
-    Project: p.title,
-    Timeline: p.date,
-    Context: p.context,
-    Outcome: p.outcome,
-    Stack: p.tags.join(", "),
-    Overview: p.overview,
-    Links: p.links.map((l) => l.href).join(" "),
-  }));
