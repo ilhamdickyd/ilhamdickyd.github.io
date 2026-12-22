@@ -66,7 +66,6 @@ export const experience = [
     logoName: "BPS",
     points: [
       "Started Replyline, a WhatsApp survey bot built with Node.js",
-      "Built a dashboard of new investor trends from KSEI reports",
     ],
     links: [
       { label: "Replyline", href: "#projects/replyline" },
