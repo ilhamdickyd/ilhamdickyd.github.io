@@ -105,6 +105,6 @@ export const education = [
     logo: "assets/images/logos/skku.png",
     logoName: "SKKU",
     points: ["Completed two credit-bearing online courses: Mathematics for AI: Beginner, and AI and Storytelling"],
-    links: [{ label: "Certificates", href: `${SITE}/certifications` }],
+    links: [{ label: "Certificates", href: `${SITE}/files/certificates/Sungkyunkwan_AI_Certificates.pdf` }],
   },
 ];
