@@ -659,15 +659,11 @@ export const tagColors = {
   Playwright: "red",
   "Google Drive API": "yellow",
   "Apps Script": "yellow",
-  CatBoost: "yellow",
   "Google Colab": "yellow",
   Transformers: "pink",
   IndoBERT: "pink",
-  BART: "pink",
   "Speech recognition": "pink",
   "Speech synthesis": "pink",
-  TextRank: "brown",
-  Word2Vec: "brown",
 };
 
 // Cards shown before "Load more".
