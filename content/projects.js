@@ -284,7 +284,7 @@ export const projects = [
     gallery: [
       { src: G + "omaha-news-1.jpg", alt: "The sign-in page, laid out like a newspaper front page" },
       { src: G + "omaha-news-2.jpg", alt: "The morning briefing with the main companies at the top" },
-      { src: G + "omaha-news-3.jpg", alt: "Insights, with the tone of the news on the main companies" },
+      { src: G + "omaha-news-3.jpg", alt: "Ask AI, answering a question about the week with numbered sources" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "omaha-news" }],
   },
