@@ -45,7 +45,7 @@ export const experience = [
       "Improved PESQ by 36.4% and reduced MCD by 28.2% over the pretrained model",
     ],
     links: [
-      { label: "DiffWave vs. BigVGAN Vocoder", href: "#projects/diffwave-bigvgan" },
+      { label: "Report", href: "#projects/diffwave-bigvgan" },
       { label: "Certificate", href: `${SITE}/images/certifications/kaix-research-internship.jpg` },
     ],
   },
@@ -70,7 +70,7 @@ export const experience = [
     ],
     links: [
       { label: "Replyline", href: "#projects/replyline" },
-      { label: "KSEI Investor Dashboard", href: "#projects/ksei-dashboard" },
+      { label: "KSEI Dashboard", href: "#projects/ksei-dashboard" },
     ],
   },
   {
@@ -105,9 +105,6 @@ export const education = [
     logo: "assets/images/logos/skku.png",
     logoName: "SKKU",
     points: ["Completed two credit-bearing online courses: Mathematics for AI: Beginner, and AI and Storytelling"],
-    links: [
-      { label: "Mathematics for AI", href: `${SITE}/images/certifications/sungkyunkwan-mathematics-for-ai.jpg` },
-      { label: "AI and Storytelling", href: `${SITE}/images/certifications/sungkyunkwan-ai-and-storytelling.jpg` },
-    ],
+    links: [{ label: "Certificates", href: `${SITE}/certifications` }],
   },
 ];
