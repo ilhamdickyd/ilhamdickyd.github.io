@@ -99,7 +99,7 @@ export const education = [
     links: [{ label: "Thesis", href: "#projects/academic-stress-indobert" }],
   },
   {
-    role: "Sungkyunkwan University (SKKU)",
+    role: "Sungkyunkwan University",
     org: "Virtual Short Program in Artificial Intelligence",
     date: "Sep to Dec 2026",
     logo: "assets/images/logos/skku.png",
