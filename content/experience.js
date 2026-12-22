@@ -46,7 +46,7 @@ export const experience = [
     ],
     links: [
       { label: "DiffWave vs. BigVGAN Vocoder", href: "#projects/diffwave-bigvgan" },
-      { label: "Certificate", href: `${SITE}/images/certifications/KAIX-Internship.jpg` },
+      { label: "Certificate", href: `${SITE}/images/certifications/kaix-research-internship.jpg` },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const experience = [
     logo: "assets/images/logos/timedoor.png",
     logoName: "Timedoor Academy",
     points: ["Mentored 30+ students aged 8 to 17 in Python, JavaScript, and Scratch"],
-    links: [{ label: "Certificate", href: `${SITE}/images/certifications/TimedoorAcademy.jpg` }],
+    links: [{ label: "Certificate", href: `${SITE}/images/certifications/timedoor-coding-teacher.jpg` }],
   },
   {
     role: "Automation Intern",
@@ -80,7 +80,7 @@ export const experience = [
     logo: "assets/images/logos/scolah.png",
     logoName: "SCOLAH",
     points: ["Coordinated 6 departments and 100+ staff across 20+ programs"],
-    links: [{ label: "Certificate", href: `${SITE}/images/certifications/ViceChairman-ScolahUM.jpg` }],
+    links: [{ label: "Certificate", href: `${SITE}/images/certifications/scolah-vice-president.jpg` }],
   },
 ];
 
@@ -106,8 +106,8 @@ export const education = [
     logoName: "SKKU",
     points: ["Completed two credit-bearing online courses: Mathematics for AI: Beginner, and AI and Storytelling"],
     links: [
-      { label: "Mathematics for AI", href: `${SITE}/images/certifications/SKKU-Mathematics-for-AI.jpg` },
-      { label: "AI and Storytelling", href: `${SITE}/images/certifications/SKKU-AI-and-Storytelling.jpg` },
+      { label: "Mathematics for AI", href: `${SITE}/images/certifications/sungkyunkwan-mathematics-for-ai.jpg` },
+      { label: "AI and Storytelling", href: `${SITE}/images/certifications/sungkyunkwan-ai-and-storytelling.jpg` },
     ],
   },
 ];

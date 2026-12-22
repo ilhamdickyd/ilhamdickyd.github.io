@@ -1,7 +1,7 @@
 // Research entries. A table and links are optional.
 // A link that starts with # opens a page on this site, such as a project.
 
-const FILES = "https://portfolio-ilham.vercel.app/files/Projects/";
+const FILES = "https://portfolio-ilham.vercel.app/files/reports/";
 
 export const research = [
   {
@@ -44,12 +44,7 @@ export const research = [
       ],
     },
     links: [
-      {
-        label: "Research report",
-        href:
-          FILES +
-          "Comparative_Evaluation_of_DiffWave_and_BigVGAN_Vocoders_for_Fine-tuned_Text-to-Speech_Synthesis_with_Limited_Training_Data.pdf",
-      },
+      { label: "Research report", href: FILES + "DiffWave_BigVGAN_Vocoder_Report.pdf" },
       { label: "Project", href: "#projects/diffwave-bigvgan" },
     ],
   },

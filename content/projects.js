@@ -7,11 +7,10 @@
 
 const G = "assets/images/projects/gallery/";
 const PORTFOLIO = "https://portfolio-ilham.vercel.app/projects/";
-const REPORT =
-  "https://portfolio-ilham.vercel.app/files/Projects/Comparative_Evaluation_of_DiffWave_and_BigVGAN_Vocoders_for_Fine-tuned_Text-to-Speech_Synthesis_with_Limited_Training_Data.pdf";
+const REPORT = "https://portfolio-ilham.vercel.app/files/reports/DiffWave_BigVGAN_Vocoder_Report.pdf";
 
 const THESIS =
-  "https://portfolio-ilham.vercel.app/files/Projects/Academic_Stress_Classification_IndoBERT_LIWC_Report.pdf";
+  "https://portfolio-ilham.vercel.app/files/reports/Academic_Stress_Classification_IndoBERT_LIWC_Report.pdf";
 
 export const projects = [
   {
@@ -144,8 +143,8 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "diffwave-1.jpg", alt: "The first page of the research report" },
-      { src: G + "diffwave-2.jpg", alt: "MCD, PESQ, and STOI for the pretrained and fine-tuned models" },
+      { src: G + "diffwave-bigvgan-1.jpg", alt: "The first page of the research report" },
+      { src: G + "diffwave-bigvgan-2.jpg", alt: "MCD, PESQ, and STOI for the pretrained and fine-tuned models" },
     ],
     links: [
       { label: "Research report", href: REPORT },
@@ -516,9 +515,9 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "bsi-insight-3.jpg", alt: "The main dashboard with ratings, sentiment, and alerts" },
-      { src: G + "bsi-insight-4.jpg", alt: "Reviews with the most discussed topics" },
-      { src: G + "bsi-insight-5.jpg", alt: "Sentiment trend with topics and keywords" },
+      { src: G + "bsi-insight-1.jpg", alt: "The main dashboard with ratings, sentiment, and alerts" },
+      { src: G + "bsi-insight-2.jpg", alt: "Reviews with the most discussed topics" },
+      { src: G + "bsi-insight-3.jpg", alt: "Sentiment trend with topics and keywords" },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "bsi-insight" }],
   },
@@ -723,15 +722,21 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "clustering-2.jpg", alt: "The dashboard with national averages, a cluster filter, and the map" },
-      { src: G + "clustering-3.jpg", alt: "Each cluster's average profile next to the national trend" },
+      {
+        src: G + "indonesia-province-clustering-1.jpg",
+        alt: "The dashboard with national averages, a cluster filter, and the map",
+      },
+      {
+        src: G + "indonesia-province-clustering-2.jpg",
+        alt: "Each cluster's average profile next to the national trend",
+      },
     ],
     links: [
       { label: "Live dashboard", href: "https://dashboard-klaster-provinsi.vercel.app/" },
       { label: "Code", href: "https://github.com/ilhamdickyd/indonesia-province-clustering" },
       {
         label: "Report",
-        href: "https://portfolio-ilham.vercel.app/files/Projects/2026_Welfare_Clustering_Indonesia.pdf",
+        href: "https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf",
       },
     ],
   },
@@ -781,8 +786,8 @@ export const projects = [
       },
     ],
     gallery: [
-      { src: G + "ksei-2.jpg", alt: "Assets by region with a monthly trend line" },
-      { src: G + "ksei-4.jpg", alt: "Growth of each investor category from 2021 to 2024" },
+      { src: G + "ksei-dashboard-1.jpg", alt: "Assets by region with a monthly trend line" },
+      { src: G + "ksei-dashboard-2.jpg", alt: "Growth of each investor category from 2021 to 2024" },
     ],
     links: [
       { label: "Live dashboard", href: "https://ksei-dashboard.vercel.app/" },
