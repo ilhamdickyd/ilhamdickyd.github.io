@@ -561,7 +561,7 @@ export const projects = [
       },
     ],
     links: [
-      { label: "Live dashboard", href: "https://dashboard-klaster-provinsi.vercel.app/" },
+      { label: "Live dashboard", href: "https://indonesia-province-clustering.vercel.app/" },
       { label: "Code", href: "https://github.com/ilhamdickyd/indonesia-province-clustering" },
       {
         label: "Report",
