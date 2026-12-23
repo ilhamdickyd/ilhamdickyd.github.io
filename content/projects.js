@@ -91,23 +91,23 @@ export const projects = [
     image: "assets/images/projects/diffwave-bigvgan.jpg",
     tags: ["Python", "PyTorch", "Speech synthesis", "Google Colab"],
     highlights: [
-      "From the **theory of diffusion models** to a working vocoder",
+      "**Diffusion model** applied to speech synthesis",
       "**4.94 hours** of Indonesian-Korean speech",
       "PESQ **+36.4%**, MCD **−28.2%** over the pretrained model",
     ],
     overview:
-      "My research internship project at KAIST's Department of Mathematical Sciences. I started from the mathematical foundations of diffusion models, then fine-tuned DiffWave and compared it with BigVGAN.",
+      "My research internship project at KAIST's Department of Mathematical Sciences. I learned how mathematics is applied in diffusion models, then fine-tuned DiffWave and compared it with BigVGAN.",
     sections: [
       {
         heading: "The problem",
-        text: "DiffWave is often trained on LJSpeech, around 24 hours of speech. I wanted to see how well it could perform with less than five.",
+        text: "DiffWave is often trained on LJSpeech, around 24 hours of speech. I had less than five, so I tested how well it could perform with limited data.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Started from the theory",
-            "I worked through DDPM (Ho et al., 2020), from the forward and reverse processes to the noise-prediction objective.",
+            "Worked through the equations",
+            "I started with DDPM (Ho et al., 2020), covering the forward process, the reverse process, and the noise-prediction objective.",
           ],
           [
             "Moved to audio",
@@ -226,7 +226,7 @@ export const projects = [
       "**Ask AI** answers with cited sources",
     ],
     overview:
-      "An internal news dashboard that helps the team at Omaha Investments keep up with the companies we cover and share the stories that matter.",
+      "An internal news dashboard that helps the team at Omaha Investments keep up with the companies we cover and share important updates.",
     sections: [
       {
         heading: "The problem",
