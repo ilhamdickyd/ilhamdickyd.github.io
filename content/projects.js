@@ -89,7 +89,7 @@ export const projects = [
       "PESQ **+36.4%**, MCD **−28.2%** over the pretrained model",
     ],
     overview:
-      "My research internship project at KAIST's Department of Mathematical Sciences on how mathematics is applied in diffusion models. It fine-tunes DiffWave and compares it with BigVGAN.",
+      "Research internship project at KAIST's Department of Mathematical Sciences on how mathematics is applied in diffusion models. It fine-tunes DiffWave and compares it with BigVGAN.",
     sections: [
       {
         heading: "The problem",
@@ -144,7 +144,7 @@ export const projects = [
       "F1-score of **77.17%** with IndoBERT",
     ],
     overview:
-      "My undergraduate thesis on recognizing academic stress in Indonesian students' tweets, covering the full process from data collection to model evaluation.",
+      "Undergraduate thesis on recognizing academic stress in Indonesian students' tweets, covering the full process from data collection to model evaluation.",
     sections: [
       {
         heading: "The problem",
