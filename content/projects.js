@@ -591,6 +591,5 @@ export const tagColors = {
   WhatsApp: "green",
 };
 
-// Cards shown before "Load more".
 // Projects per page.
 export const perPage = 6;

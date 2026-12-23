@@ -12,7 +12,6 @@ import { startRouter } from "./router.js";
 
 const $ = (id) => document.getElementById(id);
 
-// Profile
 $("page-title").textContent = profile.greeting;
 renderSidebar($("sidebar"));
 keepSidebarInView($("sidebar"));
@@ -23,7 +22,6 @@ renderTimeline($("education-list"), education);
 renderNotes($("notes-list"));
 renderFooter($("footer"));
 
-// Projects and their side panel
 const peek = createPeek({
   panel: $("peek"),
   dim: $("peek-dim"),
@@ -33,7 +31,6 @@ const peek = createPeek({
 });
 renderProjects({ gallery: $("gallery"), pager: $("pager"), section: $("projects") }).onOpen(peek.show);
 
-// Outline and the subpage
 renderOutline($("outline"), [
   { id: "research", title: "Research" },
   { id: "projects", title: "Projects" },

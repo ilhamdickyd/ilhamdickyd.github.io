@@ -25,8 +25,6 @@ const FILE_TYPES = {
   ipynb: "Jupyter notebook",
 };
 
-// ---------- math ----------
-
 let katexReady = null;
 const loadKatex = () => {
   if (window.katex) return Promise.resolve(window.katex);
@@ -73,8 +71,6 @@ async function renderMath(root, math) {
   // A display formula alone in a paragraph should not sit inside <p>.
   root.querySelectorAll("p > .math-block:only-child").forEach((block) => block.parentElement.replaceWith(block));
 }
-
-// ---------- blocks ----------
 
 const extension = (href) => href.split(/[?#]/)[0].split(".").pop().toLowerCase();
 
