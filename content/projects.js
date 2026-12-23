@@ -504,13 +504,13 @@ export const projects = [
     type: "Analytics",
     role: "Data analyst, then dashboard developer",
     context: "My part was the standardization and K-Means; the dashboard is my own follow-up",
-    outcome: "34 provinces grouped into seven development profiles",
+    outcome: "34 provinces grouped into three development profiles",
     image: "assets/images/projects/indonesia-province-clustering.jpg",
     tags: ["Python", "scikit-learn", "Next.js", "Leaflet"],
     highlights: [
       "BPS data, **2010 to 2023**",
-      "**K-Means**, silhouette peak at seven clusters",
-      "Seven profiles on a **Leaflet** map",
+      "**K-Means**, silhouette peak at three clusters",
+      "Three profiles on a **Leaflet** map",
     ],
     overview:
       "Five of us grouped Indonesia's 34 provinces into development profiles, using 14 years of BPS data. Afterwards I built a dashboard so the results could be explored instead of read in a static report.",
@@ -532,7 +532,7 @@ export const projects = [
           ],
           [
             "Chose the number of clusters",
-            "The Elbow Method pointed to three; the silhouette score peaked at 0.423 for seven, so we went with seven.",
+            "The first version used seven, because Kalimantan Utara's missing HDI and expenditure for 2010 to 2012 were counted as zeros. With those years treated as missing, the Elbow Method and the silhouette score (0.474) both point to three. The course report still shows the original seven.",
           ],
           [
             "Built the dashboard",
@@ -543,9 +543,9 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "DKI Jakarta stands alone, ahead on every indicator",
+          "Bali, DI Yogyakarta, DKI Jakarta, Kalimantan Timur, and Kepulauan Riau form the strongest group, led by DKI Jakarta",
           "NTT, Papua, and Papua Barat consistently have the highest poverty rates and lowest HDI",
-          "Kalimantan Utara has a lower HDI than its poverty rate would suggest",
+          "The other 26 provinces fall in the middle, with Maluku close to the edge of the weakest group",
           "The lowest-spending provinces are the most exposed when inflation rises",
         ],
       },
