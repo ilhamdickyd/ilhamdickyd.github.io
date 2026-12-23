@@ -24,52 +24,48 @@ export const projects = [
     image: "assets/images/projects/transcriber.jpg",
     tags: ["Python", "Speech recognition", "FastAPI", "React", "SQLite"],
     highlights: [
-      "Splits recordings at **natural pauses**",
-      "**Qwen3-ASR** transcribes, **Whisper** flags disagreements",
-      "Errors down **14%** in Mandarin and up to **45%** in Indonesian",
+      "Takes **audio files** and **YouTube links**, exports to **Word**",
+      "Detects the language of **each segment**, not each file",
+      "**Qwen3-ASR** transcribes, **Whisper** checks the same audio",
     ],
     overview:
-      "Our research team listens to shareholder meetings, public expose sessions, and interviews in Indonesian, English, Mandarin, and Korean. Transcriber turns each recording into a transcript with an Indonesian translation beside it, and marks the lines worth listening to again.",
+      "An internal tool for the research team at Omaha Investments. It transcribes public expose sessions, shareholder meetings, and interviews in Indonesian, English, Mandarin, and Korean, translates them into Indonesian, and exports the result to Word.",
     sections: [
       {
         heading: "The problem",
-        text: 'We relied on a terminal script running a single model. For Mandarin I had no way of telling whether a line was right: 安全边际 ("margin of safety") once came out as 安全编辑 ("safe editing"), and nothing flagged it.',
-        points: [
-          "One model, so a confident mistake looked the same as a correct line",
-          "YouTube audio went through a converter site and was deleted afterwards, so there was nothing to listen back to",
-          "Recordings often switch language halfway through",
-        ],
+        text: "The team records the sessions it attends and saves them as MP3 files. Most transcription services I found were paid, and our recordings often mix languages. I wanted one system of our own for the recording, the transcript, and the translation.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Compared four models",
-            "Ran four models on a Mandarin interview with human subtitles. Their error rates were almost the same, 12.7% to 13.1%, so accuracy alone couldn't decide.",
+            "Cut the audio",
+            "Voice activity detection removes long silences and splits the recording at natural pauses, into pieces of up to 25 seconds.",
           ],
           [
-            "Chose Whisper as the second model",
-            "What mattered was whether a second model writes something different when the first is wrong. Whisper caught 40% of Qwen3-ASR's mistakes; another Mandarin model caught only 11 to 13%.",
+            "Detected language per piece",
+            "The first public expose I processed had an English presentation and a Korean Q&A, but came out entirely in Indonesian. Each piece now gets its own language.",
           ],
           [
-            "Built the pipeline",
-            "Recordings are cut at natural pauses, Qwen3-ASR writes the transcript, Whisper transcribes the same passages, and every line where they disagree is marked. Claude then fixes names and terms using a glossary, and every correction can be undone.",
+            "Paired two models",
+            "I tested four models on a Mandarin interview, and their scores were almost the same. Whisper caught 40% of Qwen3-ASR's mistakes, more than any other option, so it checks every line Qwen3-ASR writes.",
           ],
           [
-            "Detected language per segment",
-            "The first public expose, an English presentation with a Korean Q&A, came out entirely as Indonesian. With language detected per segment, disagreement on those parts dropped from 87% to 5%.",
+            "Corrected and translated",
+            "Claude compares both versions, fixes names and terms using a glossary, and translates the text into Indonesian.",
           ],
           [
-            "Kept the faster settings",
-            "Full-precision models and longer audio chunks made no measurable difference, so I kept the faster settings.",
+            "Built the app",
+            "A FastAPI backend and a React interface handle uploads, YouTube links, audio playback beside the transcript, and Word export.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "14% fewer errors in Mandarin and up to 45% fewer in Indonesian than a single model, in internal testing",
-          "The speech models run locally, so recordings never leave the machine",
+          "Up to 45% fewer errors than a single model, in internal testing",
+          "One place for the audio, the transcript, and the translation",
+          "Speech recognition runs on our own computer, without a paid transcription service",
         ],
       },
     ],
@@ -100,48 +96,48 @@ export const projects = [
     image: "assets/images/projects/diffwave-bigvgan.jpg",
     tags: ["Python", "PyTorch", "Speech synthesis", "Google Colab"],
     highlights: [
-      "Fine-tuned from an **LJSpeech** checkpoint",
-      "**4.94 hours** of Indonesian-Korean speech",
-      "PESQ **+36.4%**, MCD **−28.2%**",
+      "Studied the **math behind diffusion models**, from DDPM to DiffWave",
+      "Fine-tuned on **4.94 hours** of speech",
+      "PESQ **+36.4%**, MCD **−28.2%** over the pretrained model",
     ],
     overview:
-      "My research project at KAIST's STATHT Lab. I fine-tuned a pretrained DiffWave vocoder on 4.94 hours of Indonesian-Korean speech, to see whether it could be a low-resource alternative to BigVGAN, the vocoder the lab's text-to-speech pipeline already used.",
+      "My research project at KAIST's Department of Mathematical Sciences, where the focus was the mathematics behind AI. I studied how diffusion models work, then fine-tuned DiffWave, a vocoder that turns a spectrogram into speech, and compared it with BigVGAN.",
     sections: [
       {
         heading: "The problem",
-        text: "DiffWave is usually trained on large datasets such as LJSpeech, around 24 hours of speech, with plenty of compute behind it. Students and small labs rarely have either. I wanted to know how far a small dataset and one free Colab GPU could go.",
+        text: "The goal was to learn the math, see how it's implemented in a model, and understand it well enough to modify the model later. For the experiment, I wanted to see how well DiffWave could work with limited data. LJSpeech, a dataset often used to train it, has around 24 hours of speech, and I had 4.94.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Studied the model",
-            "Before training, I worked through the math, following how the input moves through each equation, to see where the architecture could be changed.",
+            "Studied the math",
+            "I started with DDPM (Ho et al., 2020), following the forward process, the reverse process, and how the training objective reduces to predicting the added noise.",
+          ],
+          [
+            "Connected it to audio",
+            "DiffWave keeps the same objective, but replaces the U-Net with dilated convolutions and uses a mel-spectrogram as a guide.",
           ],
           [
             "Prepared the data",
-            "2,009 audio files split into 1,607 for training, 200 for validation, and 202 for testing, with a mel-spectrogram computed for each.",
+            "2,009 files from an Indonesian-Korean speech translation pipeline, split into 1,607 for training, 200 for validation, and 202 for testing.",
           ],
           [
-            "Fine-tuned the checkpoint",
-            "Started from DiffWave pretrained on LJSpeech and trained about 5,000 more steps. The free GPU kept disconnecting, so I saved a checkpoint every epoch (100 steps) and resumed from there.",
+            "Fine-tuned the model",
+            "I continued from an LJSpeech checkpoint for about 5,000 steps on a free Colab GPU, saving every 100 steps because the session often disconnected.",
           ],
           [
-            "Generated and compared",
-            "Produced audio for all 202 test utterances with the pretrained and fine-tuned models, using 6-step fast sampling instead of 200, and compared each with BigVGAN's output using MCD, PESQ, and STOI.",
-          ],
-          [
-            "Wrote it up",
-            "There was no time for a listening test or a hyperparameter search, so I kept the reference defaults, relied on objective metrics, and documented the limits in a research report.",
+            "Compared the output",
+            "Both the pretrained and fine-tuned models generated the 202 test sentences, scored against BigVGAN's output.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "MCD dropped from 5.820 to 4.180 dB, 28.2% lower than the pretrained model",
-          "PESQ rose from 1.701 to 2.320, 36.4% higher, and STOI from 0.872 to 0.925",
-          "A vocoder trained on English doesn't carry over to another language on its own, but a little fine-tuning closes much of the gap",
+          "MCD fell from 5.820 to 4.180 dB, PESQ rose from 1.701 to 2.320, and STOI from 0.872 to 0.925",
+          "The model pretrained on English didn't transfer well to this data until it was fine-tuned",
+          "BigVGAN's output was the reference, and there was no listening test, so the scores show similarity to BigVGAN",
         ],
       },
     ],
@@ -165,52 +161,48 @@ export const projects = [
     image: "assets/images/projects/academic-stress.jpg",
     tags: ["Python", "PyTorch", "IndoBERT", "Transformers"],
     highlights: [
-      "**50,400** tweets from one academic year",
+      "**50,400** tweets scraped, **36,355** left after cleaning",
       "**2,071** labeled by three annotators, Fleiss' Kappa **0.8268**",
-      "F1 of **77.17%** with IndoBERT alone",
+      "F1-score of **77.17%** with IndoBERT",
     ],
     overview:
-      "My undergraduate thesis. A model that tells whether a tweet from an Indonesian university student expresses academic stress, and a test of whether two linguistic indicators adapted from LIWC help IndoBERT do it better.",
+      "My undergraduate thesis. A model that predicts whether a tweet from an Indonesian university student expresses academic stress. I handled the full process, from scraping and cleaning the data to training and testing the model.",
     sections: [
       {
         heading: "The problem",
-        text: "Students vent about coursework, exams, and thesis revisions on X far more than anyone could read by hand. Research on this for Indonesian students is scarce, and earlier studies disagree on whether LIWC features add anything to a transformer model. The aim was to read patterns in language, not to diagnose anyone.",
-        points: [
-          "Social media text is messy: retweets, duplicates, ads, slang, and tweets that only look academic",
-          "Stress is often implicit, sarcastic, or wrapped in a joke",
-        ],
+        text: "I'm interested in social topics like education and health, and wanted to bring that into data science. Students often write about academic pressure on X, but research on Indonesian students was still limited. Psychology studies also link distress to using \"I\" and negative words more often, so I tested whether those two signals would help the model.",
       },
       {
         heading: "What I did",
         steps: [
           [
             "Collected the tweets",
-            "Scraped 50,400 tweets posted between 1 August 2024 and 31 July 2025 with five keywords: kuliah, matkul, dosen, IPK, and UKT.",
+            "50,400 tweets from August 2024 to July 2025, using five keywords: kuliah, matkul, dosen, IPK, and UKT.",
           ],
           [
             "Cleaned the data",
-            "Rules removed duplicates, retweets, other languages, joki ads, promotions, and tweets about school, work, or marriage, and I checked the unclear ones by hand. Slang and repeated letters were normalized, but stopwords stayed, since IndoBERT reads the whole sentence. That left 36,355 tweets.",
+            "Rules removed retweets, duplicates, ads, and unrelated posts, and I checked the unclear ones by hand. Slang was turned into standard words, while stopwords stayed because IndoBERT reads the whole sentence.",
           ],
           [
-            "Built the labeled set",
-            "Three annotators labeled a 10% sample with written guidelines. About 1,500 of the 3,636 tweets were still irrelevant, which left 2,071 labeled tweets (893 stress, 1,178 non-stress), with a Fleiss' Kappa of 0.8268.",
+            "Labeled a sample",
+            "Three annotators followed written guidelines, giving 893 stress and 1,178 non-stress tweets.",
           ],
           [
-            "Compared two models",
-            "A baseline IndoBERT, and one that adds the share of first-person singular pronouns and negative words to its sentence vector. Both were tuned with Optuna over 30 trials, trained with class weights and early stopping, and tested on the same 415 tweets.",
+            "Trained two versions",
+            "IndoBERT alone, and IndoBERT with the share of \"I\" words and negative words added before the final layer. Both were tuned with Optuna over 30 trials.",
           ],
           [
             "Tested the difference",
-            "McNemar's test checked whether the gap was real, and the better model was run on the 32,719 unlabeled tweets.",
+            "Both versions were compared on the same 415 tweets with McNemar's test, and the better one was run on 32,719 unlabeled tweets.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "IndoBERT reached an F1-score of 77.17%, against 74.51% with the LIWC features, a gap just short of significance (p = 0.0518)",
-          "Stress tweets used more first-person singular pronouns and negative words, but word counts can't tell a complaint from a joke",
-          "The model flagged 39.3% of unlabeled tweets as academic stress, from 36.2% in January 2025 to 41.7% in February 2025",
+          "IndoBERT alone reached an F1-score of 77.17%, compared with 74.51% with the two signals, a difference that wasn't statistically significant (p = 0.0518)",
+          "The signals only count words, so a joke with negative words could look like stress",
+          "The model classified 39.3% of the unlabeled tweets as academic stress",
         ],
       },
     ],
@@ -236,48 +228,53 @@ export const projects = [
     image: "assets/images/projects/omaha-news.jpg",
     tags: ["Python", "FastAPI", "React", "SQLite"],
     highlights: [
-      "Syncs articles **five times a day**",
-      "Groups articles on one event into a **story**",
-      "**Ask AI** answers only from its own database, with sources",
+      "News from **19 outlets** in one dashboard",
+      "Groups articles on the same event into **one story**",
+      "Prepares **English summaries** with links for WhatsApp",
     ],
     overview:
-      "The team follows news on Indonesian listed companies every day. The Omaha News brings those articles into one place, keeps track of the companies we cover, and turns the important stories into messages for our WhatsApp groups.",
+      "An internal dashboard for the team at Omaha Investments. It brings together news on Indonesian listed companies, puts the companies we cover first, and prepares short English summaries for our WhatsApp groups.",
     sections: [
       {
         heading: "The problem",
-        text: "Articles were already collected into a Google Sheet, 90 to 220 every working day. A spreadsheet stores news well, but it's hard to read first thing in the morning, and the question each day is simple: what happened to our companies, and what should I read first?",
+        text: "News on the companies we cover is spread across many outlets, so it's easy to miss an update. The articles were already collected in a Google Sheet, but a long spreadsheet is hard to read each morning.",
         points: [
-          "Only about 9% of articles mention the companies we cover",
+          "Between 90 and 220 articles every working day",
+          "Only about 9% mention the companies we cover",
           "One event is often written up by five to ten outlets",
-          "Some covered companies get only a handful of stories a month",
         ],
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Kept the sheet as the source",
-            "The app copies the sheet into its own database five times a day and never writes back to it.",
+            "Synced the data",
+            "The app copies new articles from the sheet into SQLite five times a day.",
           ],
           [
-            "Designed the layout",
-            "After trying and dropping several directions, I laid it out like a newspaper: our companies on the front page, the rest of the market inside, and pages that stay useful on quiet days instead of filling with empty boxes.",
+            "Sorted by company",
+            "Each article is matched to the companies it mentions, and the ones we cover appear first.",
           ],
           [
-            "Grouped articles into stories",
-            "Related articles from different outlets become one story, and the WhatsApp Digest turns each story into a message ready to send.",
+            "Grouped the articles",
+            "Articles about the same event become one story, with every source still available.",
+          ],
+          [
+            "Prepared the messages",
+            "Each story can become a WhatsApp message with a headline, a short English summary, and a link. The app records who sent it, so the same story doesn't go out twice.",
           ],
           [
             "Added Ask AI",
-            "Ask AI answers only from articles in the database, searches all of them when it needs to, and backs each answer with numbered sources. Anything cited from outside that data is dropped.",
+            "Questions are answered from the articles in the database, with numbered sources.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "A morning briefing and a ready-to-send digest for the research team",
-          "Reachable only through a private network, with a daily database backup",
+          "A daily briefing that opens with news on the companies we cover",
+          "A page for each company, with its news and sentiment",
+          "A WhatsApp Digest for choosing stories and preparing the messages",
         ],
       },
     ],
@@ -295,47 +292,51 @@ export const projects = [
     type: "Software",
     role: "Full-stack developer",
     context: "Started during my internship at BPS Kota Kediri",
-    outcome: "Replies counted automatically, unclear ones held for a person to review",
+    outcome: "Replies recorded automatically, with unclear ones kept for a person to check",
     image: "assets/images/projects/replyline.jpg",
     tags: ["Node.js", "Express", "SQLite", "React"],
     highlights: [
-      'Counts "1", "1." or "satu" as **one answer**',
-      "Unclear replies wait for **review**",
-      "Paced sending with a **daily cap** and opt-out",
+      "Asks many people **one question** on WhatsApp",
+      "Reads **numbered replies** and saves them by name",
+      "Keeps unclear replies for a **person to check**",
     ],
     overview:
-      "Replyline sends one question to a list of people on WhatsApp, records each numbered reply against their name, and shows who has answered, who hasn't, and who might need another message.",
+      "A WhatsApp app that sends a question to a list of people, reads their numbered replies, and shows the answers on a dashboard. I started it during my internship at BPS Kota Kediri, the city's statistics office.",
     sections: [
       {
         heading: "The problem",
-        text: 'At BPS Kota Kediri, I saw how people were asked to help with surveys. Someone messaged dozens of people one by one asking "are you available?", then kept a spreadsheet of who said yes, who said no, and who never replied.',
+        text: "BPS works with field partners, people from outside the office who are recruited to help with surveys. During my internship, I saw how someone asked dozens of them one by one on WhatsApp whether they were available, then kept the answers in a spreadsheet. I wanted to automate that step.",
       },
       {
         heading: "What I did",
         steps: [
           [
             "Built the first version",
-            "The first version sent the invitation and read replies of 1 or 2. It worked, but its summary could say three people hadn't answered while the list showed none, and any reply other than yes or no was lost.",
+            "It sent the invitation and read replies of 1 or 2. Any other reply was lost, and the summary didn't always match the list behind it.",
           ],
           [
-            "Built it around surveys",
-            "Each survey has its own message and two to nine answers, each with its own thank-you.",
+            "Made the question flexible",
+            "Each survey has its own message and two to nine answer choices.",
           ],
           [
-            "Counted clear replies only",
-            'A reply that clearly points to one answer is counted, whether it\'s "1", "1.", or the word "satu". Anything unclear waits under Needs a look instead of being guessed.',
+            "Read the replies",
+            "Forms like \"1\", \"1.\", and \"satu\" count as the same answer. A reply the app can't read clearly goes into a list for someone to check.",
           ],
           [
-            "Paced the sending",
-            'Messages go out one at a time, a few seconds apart, only during sending hours and up to a daily limit. Anyone who replies "stop" is never messaged again.',
+            "Fixed the counting",
+            "The summary and the list now use the same rule, and a test compares them.",
+          ],
+          [
+            "Controlled the sending",
+            "Messages go out one at a time, a few seconds apart, within set hours and a daily limit. People can reply \"stop\" to opt out.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "Every count comes from one definition, and a test checks each number against its list",
-          "Unclear replies go to a person instead of a guess",
+          "Each answer is saved under the person's name without manual entry",
+          "The dashboard shows who has answered, who hasn't, and which replies need checking",
         ],
       },
     ],
@@ -354,47 +355,51 @@ export const projects = [
     type: "Software",
     role: "Designer and Apps Script developer",
     context: "My own tool as a mentor in the BSI Scholarship Unggulan 2026 program",
-    outcome: "Twelve awardees in one file, each with their own read-only progress file",
+    outcome: "Twelve mentees, each with their own progress file",
     image: "assets/images/projects/squad-tracker.jpg",
     tags: ["Google Sheets", "Apps Script"],
     highlights: [
-      "Tracks classes, mentoring, tasks, and quizzes **by month**",
-      "**Lateness** from each session's start time",
-      "A file per awardee, **refreshed every 15 minutes**",
+      "Brings **classes, mentoring, tasks, and quizzes** together",
+      "Each mentee sees **their own progress**",
+      "Refreshed **every 15 minutes** from the program's data",
     ],
     overview:
-      "As a mentor, I follow twelve awardees through monthly classes, mentoring sessions, reflections, tasks, and quizzes. Squad Tracker keeps all of it in one Google Sheets file, and gives each awardee a read-only file with their own progress, updated every 15 minutes. The screenshots use made-up names and data.",
+      "A Google Sheets tracker I built on my own initiative as a mentor in the BSI Scholarship Unggulan 2026 program. It gives each of my twelve mentees one file to follow their own classes, tasks, and monthly progress. The screenshots use made-up names and data.",
     sections: [
       {
         heading: "The problem",
-        text: "Every month brings five activities, each with its own date and deadline, and the records live in different places, from attendance data to form responses. What I needed each month was a quick answer: who is on track, and who needs a reminder?",
+        text: "Information in the program goes from the admins to the mentors, then to the mentees. Schedules, attendance, and submissions were spread across different links, and mentees had to open each one and look for their own name.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Built a monthly dashboard",
-            "The dashboard shows every awardee and every activity for the month, marked done, late, missed, or pending. Ticking a month updates every tab.",
+            "Connected the records",
+            "Attendance and submissions come from the program's data, and each activity is marked as done, late, missed, or pending.",
           ],
           [
-            "Worked out lateness",
-            "The calendar is built from the schedule, and attendance records the arrival time, so lateness is worked out from each session's start time.",
+            "Made a file for each mentee",
+            "Apps Script refreshes twelve read-only files every 15 minutes. Each one shows the mentee's own progress and the squad's schedule.",
+          ],
+          [
+            "Built the mentor's view",
+            "A dashboard shows the whole squad, one month at a time.",
           ],
           [
             "Added data checks",
-            "Several sources mean small mistakes pile up quietly, so it names what needs a look. A replacement task is matched to the missed session by date, a date without a time turns red, and an awardee who withdraws stays on the roster, struck through.",
+            "The tracker shows which records need a look, such as a mistyped student ID, and matches a replacement task to the missed session by date.",
           ],
           [
-            "Made a file for each awardee",
-            "Each one sees only their own progress and the squad's schedule, with squadmates listed without IDs or contacts. My file holds student IDs and contacts; theirs don't. It also works on a phone.",
+            "Protected personal data",
+            "Student IDs and contacts stay in my file and don't appear in the mentees' files.",
           ],
         ],
       },
       {
         heading: "Results",
         points: [
-          "Twelve awardees tracked in one file, refreshed every 15 minutes",
-          "A date and time picker in its own menu, so every date is entered the same way",
+          "Mentees can see what they've finished, what's missing, and what to do next",
+          "A monthly record of late and missed activities they can use to review their own progress",
         ],
       },
     ],
@@ -415,51 +420,53 @@ export const projects = [
     type: "Software",
     role: "Automation developer",
     context: "Internal tool at Omaha Investments",
-    outcome: "117 editions archived, with blank pages caught before upload",
+    outcome: "120+ editions archived, usually in about a minute each",
     image: "assets/images/projects/epaper-archive.jpg",
     tags: ["Python", "Playwright", "FastAPI", "Google Drive API", "React"],
     highlights: [
-      "Saves a page only when **three checks** agree",
-      "Retries after **15 min, 1 h, and 3 h**",
-      "**117 editions** archived",
+      "A full edition in **about a minute**",
+      "Downloads the **original page images**, clear when zoomed in",
+      "Checks for **missing and blank pages** before saving",
     ],
     overview:
-      "A daily newspaper publishes its e-paper as a page-flip viewer with no download button. E-paper Archive saves each edition as one PDF in Google Drive, filed by date, with a calendar that shows which days are saved and which are missing.",
+      "An internal tool at Omaha Investments that saves each digital edition of a daily newspaper as one PDF in Google Drive, filed by date, with a calendar that shows which days have been saved.",
     sections: [
       {
         heading: "The problem",
-        text: "Keeping an archive meant opening each edition and saving the pages by hand. All I wanted to know each morning was whether any day was missing.",
-        points: [
-          "The viewer can take more than 45 seconds to draw a page",
-          "The first scraper waited only three and a half",
-          "A check of 105 archived PDFs found two editions with blank pages",
-        ],
+        text: "Before the team could analyze the day's newspaper, someone had to take a screenshot of every page, one by one. It took time, and the text wasn't always sharp when zoomed in.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Built the first version",
-            "The first version archived 117 editions dated June to December 2026, but grew into five services for one daily task.",
+            "Automated the pages",
+            "Playwright opens the edition from its link and goes through every page, then the pages are combined into one PDF and uploaded to Google Drive.",
           ],
           [
-            "Rebuilt it as one process",
-            "I turned it into a single process, with the month's calendar as the main screen.",
+            "Checked every page",
+            "The site can take more than 45 seconds to load a page, and two of the first 105 PDFs I checked had blank ones. The app now waits for each page to load and rejects blank pages.",
           ],
           [
-            "Checked every page before saving",
-            "A page is saved only when the page counter, the loaded image, and a pixel check all agree. An edition that stays blank fails instead of being uploaded.",
+            "Improved the quality",
+            "The first version took screenshots. The app now downloads the page images from the site and only takes screenshots if that fails.",
           ],
-          ["Added retries", "Failed editions try again after 15 minutes, an hour, and three hours."],
           [
-            "Removed a check that only cost time",
-            "A second check that downloaded every PDF again added nothing once the first was reliable, so I took it out. Its similarity measure stayed: it tells a page caught mid-turn from two dense pages of legal notices.",
+            "Simplified the system",
+            "The first version needed five services. I rebuilt it as a single app.",
+          ],
+          [
+            "Added retries",
+            "A failed edition is tried again after 15 minutes, one hour, and three hours.",
           ],
         ],
       },
       {
         heading: "Results",
-        points: ["117 editions archived", "Blank pages caught before upload instead of discovered later"],
+        points: [
+          "120+ editions archived, usually in about a minute each",
+          "Pages that stay clear when zoomed in",
+          "A calendar that shows which days are saved and which are missing",
+        ],
       },
     ],
     gallery: [
