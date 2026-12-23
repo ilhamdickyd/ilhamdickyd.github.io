@@ -1,6 +1,6 @@
 // Projects, in display order. The same facts as the portfolio write-ups, shorter and more technical.
 // highlights: card bullets, **text** renders bold.
-// sections: shown in the project window in this order: The problem, What I did, Results.
+// sections: shown in the project window in this order: The problem, What I did, What I learned (optional), Results.
 //   Each section has text, points (a bullet list), steps ([label, text] pairs, numbered), or a mix.
 // gallery: images shown at the end of the project window.
 // type: Research, Software, or Analytics, the same categories as the portfolio.
@@ -29,38 +29,46 @@ export const projects = [
       "Up to **45%** fewer errors than a single model",
     ],
     overview:
-      "A transcription app for the research team at Omaha Investments. It covers shareholder meetings, public expose sessions, and interviews in Indonesian, English, Mandarin, and Korean.",
+      "An internal application that transcribes, reviews, and translates recordings for the research team at Omaha Investments. It works in Indonesian, English, Mandarin, and Korean.",
     sections: [
       {
         heading: "The problem",
-        text: "The team needs its meetings in writing. Most transcription services I found were paid, and a single meeting can include more than one language.",
+        text: "Transcribing recordings from public exposes, General Meetings of Shareholders (GMS), and other corporate activities was a recurring task for the research team. Manual transcription was time-consuming, many online services required paid subscriptions, and the recordings involved different languages.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Split the audio",
-            "Voice activity detection removes silence and cuts the recording at natural pauses, into segments of up to 25 seconds.",
+            "Prepared the input",
+            "Audio and video uploads, YouTube links, and an inbox folder all lead to the same process.",
           ],
           [
-            "Detected the language per segment",
-            "An early version assumed one language per recording, so an English presentation with a Korean Q&A came out in Indonesian.",
+            "Segmented the audio",
+            "Voice Activity Detection (VAD) divides each recording into segments of up to 25 seconds, and the language is detected for each segment.",
           ],
           [
-            "Paired two models",
-            "Four models scored nearly the same on a Mandarin interview, so I compared their mistakes instead. Whisper caught 40% of Qwen3-ASR's errors, against 11% and 13% for the others.",
+            "Combined two models",
+            "Qwen3-ASR 1.7B generates the primary transcript and Whisper large-v3 provides an independent result. Among the models I tested as a second check, Whisper found the most errors.",
           ],
           [
-            "Corrected and translated",
-            "Claude compares both versions, corrects names and terms with a glossary, and adds an Indonesian translation.",
+            "Built the review workflow",
+            "Differences between the two transcripts are highlighted, and a language model assists with refinement and translation. Users can replay the audio, edit sentences, and apply custom glossaries.",
+          ],
+          [
+            "Added export options",
+            "Transcripts can be exported into Word, plain text, translated text, and SRT subtitle formats.",
           ],
         ],
+      },
+      {
+        heading: "What I learned",
+        text: "A reliable AI application involves more than capable models. Audio processing, output verification, and the user workflow are equally important.",
       },
       {
         heading: "Results",
         points: [
           "Up to 45% fewer errors than a single model, in internal testing",
-          "Lines where the two models disagree are marked for review",
+          "Transcription, review, and document preparation in one application",
         ],
       },
     ],
@@ -75,7 +83,7 @@ export const projects = [
       },
       {
         src: G + "transcriber-3.jpg",
-        alt: "Marked lines with Whisper's version and Claude's corrections next to the translation",
+        alt: "Marked lines with Whisper's version and the suggested corrections next to the translation",
       },
     ],
     links: [{ label: "Write-up", href: PORTFOLIO + "transcriber" }],
@@ -100,38 +108,44 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "DiffWave is often trained on LJSpeech, around 24 hours of speech. I had less than five, so I tested how well it could perform with limited data.",
+        text: "DiffWave, a diffusion model for audio, is commonly trained on around 24 hours of speech. I had less than five hours of Indonesian-Korean speech, so the project examined how well the model could perform with limited data.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Worked through the equations",
+            "Learned the theory",
             "I started with DDPM (Ho et al., 2020), covering the forward process, the reverse process, and the noise-prediction objective.",
           ],
           [
-            "Moved to audio",
-            "DiffWave keeps that objective, replaces the U-Net with dilated convolutions, and is conditioned on a mel-spectrogram.",
+            "Connected it to audio",
+            "DiffWave keeps the same objective, replaces the U-Net with dilated convolutions, and is conditioned on a mel-spectrogram.",
           ],
           [
             "Prepared the data",
-            "2,009 files split into 1,607 for training, 200 for validation, and 202 for testing.",
+            "4.94 hours of speech in 2,009 files, divided into 1,607 for training, 200 for validation, and 202 for testing.",
           ],
           [
             "Fine-tuned the model",
-            "About 5,000 steps from an LJSpeech checkpoint on a free Colab GPU, with a checkpoint saved every 100 steps.",
+            "About 5,000 steps from a checkpoint pretrained on English speech (LJSpeech), using a free Google Colab GPU. Checkpoints were saved every 100 steps so training could resume after a disconnection.",
           ],
           [
             "Evaluated the output",
-            "The pretrained and fine-tuned models were compared with BigVGAN's output using MCD, PESQ, and STOI.",
+            "The pretrained and fine-tuned models were compared using MCD, PESQ, and STOI, with BigVGAN's output as the reference.",
           ],
         ],
       },
       {
+        heading: "What I learned",
+        text: "A long derivation leads to a simple training objective: predicting the added noise. Understanding this connection helped me see which parts of the model could be modified.",
+      },
+      {
         heading: "Results",
         points: [
-          "MCD from 5.820 to 4.180 dB, PESQ from 1.701 to 2.320, STOI from 0.872 to 0.925",
-          "The scores measure similarity to BigVGAN, and there was no listening test",
+          "PESQ from 1.701 to 2.320 (+36.4%)",
+          "MCD from 5.820 to 4.180 dB (−28.2%), where lower is better",
+          "STOI from 0.872 to 0.925",
+          "The scores measure similarity to BigVGAN's output, and there was no listening test",
         ],
       },
     ],
@@ -160,11 +174,11 @@ export const projects = [
       "F1-score of **77.17%** with IndoBERT",
     ],
     overview:
-      "My undergraduate thesis. I collected tweets about university life in Indonesia and trained a model to recognize which ones express academic stress.",
+      "My undergraduate thesis on recognizing academic stress in Indonesian students' tweets, covering the full process from data collection to model evaluation.",
     sections: [
       {
         heading: "The problem",
-        text: "Research on academic stress among Indonesian students was still limited. Psychology studies also link distress to using \"I\" and negative words more often, so I tested whether these two signals would help IndoBERT.",
+        text: "Many students share their academic experiences on X (Twitter), but research on academic stress in Indonesia was still limited. Psychology studies also associate distress with first-person pronouns and negative words, so I tested whether adding these two linguistic features would improve IndoBERT.",
       },
       {
         heading: "What I did",
@@ -175,26 +189,31 @@ export const projects = [
           ],
           [
             "Cleaned the data",
-            "Rules removed duplicates, ads, and unrelated posts, and I checked the unclear ones by hand.",
+            "Filtering rules and manual checks removed duplicates, advertisements, and unrelated posts, leaving 36,355 tweets.",
           ],
           [
             "Labeled a sample",
-            "Three annotators followed written guidelines, giving 893 stress and 1,178 non-stress tweets.",
+            "Three annotators followed written guidelines, giving 893 stress and 1,178 non-stress tweets with a Fleiss' Kappa of 0.8268.",
           ],
           [
             "Trained two versions",
-            "IndoBERT alone, and IndoBERT with the two signals added before the final layer. Both were tuned with Optuna over 30 trials.",
+            "IndoBERT alone, and IndoBERT with the two features added before the final layer. Both were tuned with Optuna over 30 trials.",
           ],
           [
-            "Tested the difference",
-            "Both were evaluated on the same 415 tweets and compared with McNemar's test.",
+            "Compared the results",
+            "Both versions were tested on the same 415 tweets using McNemar's test.",
           ],
         ],
       },
       {
+        heading: "What I learned",
+        text: "Building a model is only one part of the process. Decisions made while collecting, cleaning, and labeling the data affect what the model can learn.",
+      },
+      {
         heading: "Results",
         points: [
-          "F1-score of 77.17% for IndoBERT alone, against 74.51% with the two signals (p = 0.0518, not significant)",
+          "F1-score of 77.17% with IndoBERT alone",
+          "F1-score of 74.51% with the two features, a difference that wasn't statistically significant (p = 0.0518)",
           "39.3% of the 32,719 unlabeled tweets classified as academic stress",
         ],
       },
@@ -226,47 +245,51 @@ export const projects = [
       "**Ask AI** answers with cited sources",
     ],
     overview:
-      "An internal news dashboard that helps the team at Omaha Investments keep up with the companies we cover and share important updates.",
+      "An internal news dashboard that helps the team at Omaha Investments follow the companies we cover and share important updates.",
     sections: [
       {
         heading: "The problem",
-        text: "The news was collected in a spreadsheet, but the articles about our companies were hard to find in it.",
-        points: [
-          "90 to 220 articles every working day",
-          "About 9% mention the companies we cover",
-          "One event can be reported by five to ten outlets",
-        ],
+        text: "The team needs news about the companies we cover as quickly and accurately as possible, but the information was spread across many outlets. Even after the articles were collected in a spreadsheet, finding the relevant ones still took time.",
       },
       {
         heading: "What I did",
         steps: [
           [
-            "Synced the data",
-            "Articles are copied from Google Sheets into SQLite five times a day.",
+            "Synced the articles",
+            "News from 19 outlets is gathered in Google Sheets and copied into SQLite five times a day.",
           ],
           [
-            "Matched the companies",
-            "Each article is linked to the companies it mentions, and the ones we cover come first.",
+            "Processed the content",
+            "Each article is matched to the companies it mentions and labeled by sentiment and topic.",
           ],
           [
-            "Grouped the reports",
-            "Articles about the same event are combined into one story.",
+            "Grouped related reports",
+            "One event can be reported by five to ten outlets, so these articles are combined into one story.",
+          ],
+          [
+            "Designed the dashboard",
+            "The layout is inspired by a newspaper. The companies we cover appear first, followed by the wider market.",
           ],
           [
             "Prepared the digest",
-            "Selected stories become short English summaries for WhatsApp.",
+            "Selected stories become short English summaries with article links, ready to be sent through WhatsApp.",
           ],
           [
             "Added Ask AI",
-            "It searches the collected articles and answers with numbered sources.",
+            "It searches the collected articles and answers questions with cited sources.",
           ],
         ],
       },
       {
+        heading: "What I learned",
+        text: "Collecting information is only the first step. Deciding what to show first was as important as building the features.",
+      },
+      {
         heading: "Results",
         points: [
-          "A daily briefing on the companies we cover",
+          "90 to 220 articles every working day in one dashboard, of which about 9% mention the companies we cover",
           "Company pages with past news and sentiment",
+          "Weekly trends and CSV export for further analysis",
         ],
       },
     ],
@@ -293,42 +316,47 @@ export const projects = [
       "Keeps unclear replies for **review**",
     ],
     overview:
-      "A WhatsApp app that asks a list of people one question and records their answers automatically. I started it during my internship at BPS Kota Kediri, the city's statistics office.",
+      "A WhatsApp application that sends one question to many people and records their answers automatically. I started it during my internship at BPS Kota Kediri, the city's statistics office.",
     sections: [
       {
         heading: "The problem",
-        text: "BPS recruits field partners from outside the office to help carry out its surveys. Each of them was messaged one by one to ask if they were available, with every answer noted by hand.",
+        text: "Badan Pusat Statistik (BPS) recruits field partners from outside the office to help carry out its surveys. Each person had to be contacted individually to confirm their availability, and every answer was recorded by hand.",
       },
       {
         heading: "What I did",
         steps: [
           [
             "Built the first version",
-            "It sent the question and read replies of 1 or 2. Any other reply was lost.",
+            "It sent the question and recorded replies of 1 or 2, while other replies were not recorded.",
           ],
           [
             "Expanded the answers",
-            "Each survey can now have two to nine answers, and variations like \"1.\" or \"satu\" are recognized.",
+            "Each survey can now have two to nine possible answers, and variations such as \"1.\" and \"satu\" (one) are recognized.",
           ],
           [
-            "Set aside unclear replies",
-            "The app doesn't guess. Replies it can't read go to a review list.",
+            "Handled unclear replies",
+            "The application asks once more, then moves the reply to a review list if it still can't be read.",
           ],
           [
-            "Corrected the totals",
-            "The summary and the list now follow the same rule, checked by a test.",
+            "Controlled the sending",
+            "Messages go out one at a time, within set hours and a daily limit.",
           ],
           [
-            "Paced the messages",
-            "They go out one at a time, within set hours and a daily limit.",
+            "Checked the totals",
+            "The summary and the list now follow the same rule, supported by an automated test.",
           ],
         ],
       },
       {
+        heading: "What I learned",
+        text: "Automation still needs a place for human judgment. A wrong guess could record someone as available when they never agreed.",
+      },
+      {
         heading: "Results",
         points: [
-          "Answers recorded without manual entry",
-          "A dashboard of who has answered and what they chose",
+          "Clear replies recorded without manual entry",
+          "A dashboard of who has answered, what they chose, and who still needs a reminder",
+          "Results that can be exported to Excel",
         ],
       },
     ],
@@ -360,38 +388,43 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "My mentees had to go through several links for their classes, mentoring sessions, and assignments, then find their own name in each one.",
+        text: "Records for classes, mentoring sessions, assignments, and quizzes were spread across several links, and each mentee had to find their own name in every file.",
       },
       {
         heading: "What I did",
         steps: [
           [
             "Connected the records",
-            "Attendance and submissions come from the program's data, and each activity is marked as done, late, missed, or pending.",
+            "Attendance and submissions are taken from the program's data, and each activity is marked as done, late, missed, or pending.",
           ],
           [
-            "Made a file for each mentee",
-            "Apps Script updates each read-only file every 15 minutes.",
+            "Created personal files",
+            "Google Apps Script updates a read-only file for each mentee every 15 minutes.",
           ],
           [
             "Built a mentor dashboard",
-            "It gives me an overview of the squad, one month at a time.",
+            "It shows the whole squad by month and who may need a reminder or additional support.",
           ],
           [
-            "Added checks",
-            "Mistyped student IDs and replacement tasks filed under the wrong month are pointed out for correction.",
+            "Added automatic checks",
+            "Mistyped student IDs and replacement assignments filed under the wrong month are pointed out for correction.",
           ],
           [
-            "Kept personal data private",
-            "Student IDs and contacts don't appear in the mentees' files.",
+            "Protected personal data",
+            "Student IDs and contact details are not included in the personal files.",
           ],
         ],
       },
       {
+        heading: "What I learned",
+        text: "A tool should be designed around the people who use it. A mentor needs an overview, while a mentee only needs their own progress and next steps.",
+      },
+      {
         heading: "Results",
         points: [
-          "Each mentee sees what's done and what still needs attention",
-          "Late and missed activities are recorded by month",
+          "Each mentee sees what has been completed and what still needs attention",
+          "Late and missed activities are recorded by month for evaluation",
+          "A calendar of classes, sessions, and deadlines",
         ],
       },
     ],
@@ -425,37 +458,42 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Each page had to be captured with a screenshot before the team could start its analysis, and the text wasn't always readable when zoomed in.",
+        text: "The team analyzes a daily newspaper published in an online viewer. Someone had to take a screenshot of every page before the analysis could begin, and the text could become blurry when zoomed in.",
       },
       {
         heading: "What I did",
         steps: [
           [
             "Automated the capture",
-            "Playwright opens an edition and goes through every page.",
-          ],
-          [
-            "Checked each page",
-            "A page can take more than 45 seconds to load, and two of the first 105 PDFs I checked had blank pages. The app now confirms that each page has loaded.",
+            "Users paste the link of one or more editions, and Playwright opens each one and goes through every page.",
           ],
           [
             "Improved the quality",
-            "I replaced screenshots with the original page images, which are sharper and faster to save.",
+            "The first version used screenshots. Downloading the original page images made the text sharper and the process faster.",
           ],
           [
-            "Simplified the system",
-            "Five services became a single app.",
+            "Verified each page",
+            "Some pages took more than 45 seconds to load, and two of the first 105 PDFs I checked contained blank pages. The application now confirms that each page has fully loaded.",
           ],
           [
             "Added retries",
             "A failed edition is tried again after 15 minutes, one hour, and three hours.",
           ],
+          [
+            "Simplified the system",
+            "Five separate services were replaced with a single application.",
+          ],
         ],
+      },
+      {
+        heading: "What I learned",
+        text: "An automated process can finish without an error and still produce an incomplete result, so checking the output has to be part of the system.",
       },
       {
         heading: "Results",
         points: [
-          "120+ editions archived in Google Drive",
+          "120+ editions archived in Google Drive, usually in about a minute each",
+          "PDFs that stay readable when zoomed in",
           "A calendar of saved and missing editions",
         ],
       },
