@@ -89,11 +89,11 @@ export const projects = [
       "PESQ **+36.4%**, MCD **−28.2%** over the pretrained model",
     ],
     overview:
-      "My research internship project at KAIST's Department of Mathematical Sciences. I learned how mathematics is applied in diffusion models, then fine-tuned DiffWave and compared it with BigVGAN.",
+      "My research internship project at KAIST's Department of Mathematical Sciences on how mathematics is applied in diffusion models. It fine-tunes DiffWave and compares it with BigVGAN.",
     sections: [
       {
         heading: "The problem",
-        text: "DiffWave, a diffusion model for audio, is commonly trained on around 24 hours of speech. I had less than five hours of Indonesian-Korean speech, so the project examined how well the model could perform with limited data.",
+        text: "DiffWave, a diffusion model for audio, is commonly trained on around 24 hours of speech. This project had less than five hours of Indonesian-Korean speech, so the goal was to see how well the model could perform with limited data.",
       },
       {
         heading: "What I did",
@@ -107,7 +107,7 @@ export const projects = [
       },
       {
         heading: "What I learned",
-        text: "A long derivation leads to a simple training objective: predicting the added noise. Understanding this connection helped me see which parts of the model could be modified.",
+        text: "A long derivation leads to a simple training objective, which is predicting the noise added to the data. Understanding this connection made it clearer which parts of the model could be modified.",
       },
       {
         heading: "Results",
@@ -148,7 +148,7 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Many students share their academic experiences on X (Twitter), but research on academic stress in Indonesia was still limited. Psychology studies also associate distress with first-person pronouns and negative words, so I tested whether adding these two linguistic features would improve IndoBERT.",
+        text: "Many students share their academic experiences on X (Twitter), but research on academic stress in Indonesia was still limited. This thesis also tests whether two linguistic features associated with distress, first-person pronouns and negative words, could improve IndoBERT.",
       },
       {
         heading: "What I did",
@@ -257,7 +257,7 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Badan Pusat Statistik (BPS) recruits field partners from outside the office to help carry out its surveys. Each person had to be contacted individually to confirm their availability, and every answer was recorded by hand.",
+        text: "Badan Pusat Statistik (BPS) recruits field partners to help carry out its surveys. Each person had to be contacted individually to confirm their availability, and every answer was recorded by hand.",
       },
       {
         heading: "What I did",
@@ -317,7 +317,7 @@ export const projects = [
         steps: [
           "Attendance and submissions are taken from the program's data, and each activity is marked as done, late, missed, or pending.",
           "Google Apps Script updates a read-only file for each mentee every 15 minutes.",
-          "A mentor dashboard shows the whole squad by month and who may need a reminder or additional support.",
+          "A mentor dashboard shows the progress of the whole squad by month, making it easier to see who needs a reminder.",
           "Automatic checks point out mistyped student IDs and replacement assignments filed under the wrong month.",
           "Student IDs and contact details are not included in the personal files.",
         ],
@@ -365,7 +365,7 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "The team analyzes a daily newspaper published in an online viewer. Someone had to take a screenshot of every page before the analysis could begin, and the text could become blurry when zoomed in.",
+        text: "The team analyzes a daily newspaper published in an online viewer. Every page had to be captured with a screenshot before the analysis could begin, and the text could become blurry when zoomed in.",
       },
       {
         heading: "What I did",
