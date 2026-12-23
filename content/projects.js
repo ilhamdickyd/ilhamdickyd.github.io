@@ -536,7 +536,7 @@ export const projects = [
           ],
           [
             "Built the dashboard",
-            "My follow-up dashboard has an interactive map, charts for each cluster, and a national trend line. The map file was big enough to need Git LFS.",
+            "My follow-up dashboard has an interactive map, charts for each cluster, and a national trend line. The map file was 170 MB at first, and simplifying the province outlines brought it under 2 MB.",
           ],
         ],
       },
