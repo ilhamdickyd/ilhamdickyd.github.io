@@ -503,7 +503,7 @@ export const projects = [
     date: "Jun 2025",
     type: "Analytics",
     role: "Data analyst",
-    context: "Group course project, Universitas Airlangga",
+    context: "Group project, Spatial Data Analysis course",
     outcome: "Interactive dashboard of provincial development profiles",
     image: "assets/images/projects/indonesia-province-clustering.jpg",
     tags: ["Dashboard", "K-Means", "Python", "Next.js"],
