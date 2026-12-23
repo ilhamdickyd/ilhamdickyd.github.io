@@ -398,6 +398,69 @@ export const projects = [
     links: [{ label: "Write-up", href: PORTFOLIO + "epaper-archive" }],
   },
   {
+    id: "indonesia-province-clustering",
+    title: "Indonesia Province Clustering",
+    date: "Jun 2025",
+    type: "Analytics",
+    role: "Data analyst",
+    context: "Group project, Spatial Data Analysis course",
+    outcome: "Interactive dashboard of provincial development profiles",
+    image: "assets/images/projects/indonesia-province-clustering.jpg",
+    tags: ["Dashboard", "K-Means", "Python", "Next.js"],
+    highlights: [
+      "**34 provinces**, with data from 2010 to 2023",
+      "**Three clusters**, Silhouette Score **0.474**",
+      "**Interactive map** with a profile of each cluster",
+    ],
+    overview:
+      "Group course project that clusters Indonesia's 34 provinces using data from Statistics Indonesia (BPS). In a team of five, I handled the standardization and K-Means clustering, then built the dashboard as a follow-up.",
+    sections: [
+      {
+        heading: "The problem",
+        text: "Poverty, spending, and human development differ widely between Indonesian provinces, while development policy is often applied uniformly. Looking at one indicator at a time doesn't show which provinces face similar conditions.",
+      },
+      {
+        heading: "What I did",
+        steps: [
+          "Poverty, expenditure, and HDI were averaged by province over 2010 to 2023, then standardized with Z-scores.",
+          "The Elbow Method narrowed the number of clusters to three or four, and the Silhouette Score was highest at three.",
+          "The first version used seven clusters because missing data for Kalimantan Utara in 2010 to 2012 were counted as zeros. Those years were then treated as missing and the analysis was recalculated.",
+          "The dashboard was built with Next.js and Leaflet. Simplifying the province outlines reduced the map file from 170 MB to under 2 MB.",
+        ],
+      },
+      {
+        heading: "What I learned",
+        text: "A result can look convincing and still come from an error in the data. Unusual results need to be checked against the source data before they are interpreted.",
+      },
+      {
+        heading: "Results",
+        points: [
+          "Five provinces in the most prosperous cluster, with an average poverty rate of 6.95% and an HDI of 76.15",
+          "Nusa Tenggara Timur, Papua, and Papua Barat in the most vulnerable cluster, with 25.19% and 61.54",
+          "The other 26 provinces close to the national average, with 10.79% and 68.89",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: G + "indonesia-province-clustering-1.jpg",
+        alt: "The dashboard with national averages, a cluster filter, and the map",
+      },
+      {
+        src: G + "indonesia-province-clustering-2.jpg",
+        alt: "Each cluster's average profile next to the national trend",
+      },
+    ],
+    links: [
+      { label: "Live dashboard", href: "https://indonesia-province-clustering.vercel.app/" },
+      { label: "Code", href: "https://github.com/ilhamdickyd/indonesia-province-clustering" },
+      {
+        label: "Report",
+        href: "https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf",
+      },
+    ],
+  },
+  {
     id: "bsi-insight",
     title: "BSI Insight",
     date: "May 2026",
@@ -496,69 +559,6 @@ export const projects = [
     ],
     gallery: [],
     links: [{ label: "Write-up", href: PORTFOLIO + "flywise-predict" }],
-  },
-  {
-    id: "indonesia-province-clustering",
-    title: "Indonesia Province Clustering",
-    date: "Jun 2025",
-    type: "Analytics",
-    role: "Data analyst",
-    context: "Group project, Spatial Data Analysis course",
-    outcome: "Interactive dashboard of provincial development profiles",
-    image: "assets/images/projects/indonesia-province-clustering.jpg",
-    tags: ["Dashboard", "K-Means", "Python", "Next.js"],
-    highlights: [
-      "**34 provinces**, with data from 2010 to 2023",
-      "**Three clusters**, Silhouette Score **0.474**",
-      "**Interactive map** with a profile of each cluster",
-    ],
-    overview:
-      "Group course project that clusters Indonesia's 34 provinces using data from Statistics Indonesia (BPS). In a team of five, I handled the standardization and K-Means clustering, then built the dashboard as a follow-up.",
-    sections: [
-      {
-        heading: "The problem",
-        text: "Poverty, spending, and human development differ widely between Indonesian provinces, while development policy is often applied uniformly. Looking at one indicator at a time doesn't show which provinces face similar conditions.",
-      },
-      {
-        heading: "What I did",
-        steps: [
-          "Poverty, expenditure, and HDI were averaged by province over 2010 to 2023, then standardized with Z-scores.",
-          "The Elbow Method narrowed the number of clusters to three or four, and the Silhouette Score was highest at three.",
-          "The first version used seven clusters because missing data for Kalimantan Utara in 2010 to 2012 were counted as zeros. Those years were then treated as missing and the analysis was recalculated.",
-          "The dashboard was built with Next.js and Leaflet. Simplifying the province outlines reduced the map file from 170 MB to under 2 MB.",
-        ],
-      },
-      {
-        heading: "What I learned",
-        text: "A result can look convincing and still come from an error in the data. Unusual results need to be checked against the source data before they are interpreted.",
-      },
-      {
-        heading: "Results",
-        points: [
-          "Five provinces in the most prosperous cluster, with an average poverty rate of 6.95% and an HDI of 76.15",
-          "Nusa Tenggara Timur, Papua, and Papua Barat in the most vulnerable cluster, with 25.19% and 61.54",
-          "The other 26 provinces close to the national average, with 10.79% and 68.89",
-        ],
-      },
-    ],
-    gallery: [
-      {
-        src: G + "indonesia-province-clustering-1.jpg",
-        alt: "The dashboard with national averages, a cluster filter, and the map",
-      },
-      {
-        src: G + "indonesia-province-clustering-2.jpg",
-        alt: "Each cluster's average profile next to the national trend",
-      },
-    ],
-    links: [
-      { label: "Live dashboard", href: "https://indonesia-province-clustering.vercel.app/" },
-      { label: "Code", href: "https://github.com/ilhamdickyd/indonesia-province-clustering" },
-      {
-        label: "Report",
-        href: "https://portfolio-ilham.vercel.app/files/reports/Indonesia_Welfare_Clustering_Report.pdf",
-      },
-    ],
   },
 ];
 
