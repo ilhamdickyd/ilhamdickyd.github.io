@@ -20,7 +20,7 @@ export const projects = [
     type: "Software",
     role: "ML and full-stack developer",
     context: "Internal tool for the research team at Omaha Investments",
-    outcome: "A transcription app",
+    outcome: "Multilingual transcription and translation app",
     image: "assets/images/projects/transcriber.jpg",
     tags: ["Speech Recognition", "Python", "Qwen3-ASR", "Whisper"],
     highlights: [
@@ -80,7 +80,7 @@ export const projects = [
     type: "Research",
     role: "Research intern",
     context: "KAI-X Research Internship, STATHT Lab, KAIST",
-    outcome: "A speech synthesis model",
+    outcome: "Fine-tuned DiffWave model for speech synthesis",
     image: "assets/images/projects/diffwave-bigvgan.jpg",
     tags: ["Diffusion Models", "Speech Synthesis", "Python", "PyTorch"],
     highlights: [
@@ -135,7 +135,7 @@ export const projects = [
     type: "Research",
     role: "Researcher",
     context: "Undergraduate thesis, Universitas Airlangga",
-    outcome: "A text classification model",
+    outcome: "IndoBERT model for academic stress classification",
     image: "assets/images/projects/academic-stress.jpg",
     tags: ["NLP", "IndoBERT", "Python", "PyTorch"],
     highlights: [
@@ -191,7 +191,7 @@ export const projects = [
     type: "Software",
     role: "Full-stack developer",
     context: "Internal project at Omaha Investments",
-    outcome: "A news dashboard",
+    outcome: "News monitoring and analysis dashboard",
     image: "assets/images/projects/omaha-news.jpg",
     tags: ["Dashboard", "Python", "FastAPI", "React"],
     highlights: [
@@ -244,7 +244,7 @@ export const projects = [
     type: "Software",
     role: "Full-stack developer",
     context: "Internship at BPS Kota Kediri",
-    outcome: "A WhatsApp survey app",
+    outcome: "WhatsApp survey and response tracking app",
     image: "assets/images/projects/replyline.jpg",
     tags: ["Automation", "WhatsApp", "Node.js", "React"],
     highlights: [
@@ -297,7 +297,7 @@ export const projects = [
     type: "Software",
     role: "Automation developer",
     context: "Mentoring in the BSI Scholarship Unggulan 2026 program",
-    outcome: "A progress tracker",
+    outcome: "Automated attendance and assignment tracker",
     image: "assets/images/projects/squad-tracker.jpg",
     tags: ["Automation", "Google Sheets", "Apps Script"],
     highlights: [
@@ -352,7 +352,7 @@ export const projects = [
     type: "Software",
     role: "Automation developer",
     context: "Internal project at Omaha Investments",
-    outcome: "An automated newspaper archive",
+    outcome: "Automated newspaper archiving system",
     image: "assets/images/projects/epaper-archive.jpg",
     tags: ["Automation", "Python", "Playwright", "Google Drive"],
     highlights: [
