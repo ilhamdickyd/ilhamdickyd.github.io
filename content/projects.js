@@ -535,9 +535,9 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "Five provinces in the most prosperous cluster, with an average poverty rate of 6.94% and an HDI of 76.15",
-          "Nusa Tenggara Timur, Papua, and Papua Barat in the most vulnerable cluster, with 24.73% and 61.54",
-          "The other 26 provinces close to the national average, with 10.71% and 68.89",
+          "Five provinces in the most prosperous cluster, with an average poverty rate of 6.95% and an HDI of 76.15",
+          "Nusa Tenggara Timur, Papua, and Papua Barat in the most vulnerable cluster, with 25.19% and 61.54",
+          "The other 26 provinces close to the national average, with 10.79% and 68.89",
         ],
       },
     ],
