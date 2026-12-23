@@ -32,7 +32,7 @@ export const skills = [
     group: "Speech and NLP",
     items: ["Whisper, Qwen3-ASR", "DiffWave, BigVGAN", "IndoBERT, Word2Vec"],
   },
-  { group: "Web and mobile", items: ["FastAPI, Flask", "React, Next.js", "Node.js, Express", "Flutter, Firebase"] },
+  { group: "Web and mobile", items: ["FastAPI, Flask", "React, Next.js", "Node.js, Express", "Flutter"] },
   { group: "Data and tools", items: ["PostgreSQL, SQLite", "Playwright", "Google Apps Script", "Git"] },
 ];
 
