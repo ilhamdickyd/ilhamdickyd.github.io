@@ -20,7 +20,7 @@ export const projects = [
     type: "Software",
     role: "ML and full-stack developer",
     context: "Internal tool for the research team at Omaha Investments",
-    outcome: "A multilingual transcription app",
+    outcome: "A transcription app",
     image: "assets/images/projects/transcriber.jpg",
     tags: ["Speech Recognition", "Python", "Qwen3-ASR", "Whisper"],
     highlights: [
@@ -80,7 +80,7 @@ export const projects = [
     type: "Research",
     role: "Research intern",
     context: "KAI-X Research Internship, STATHT Lab, KAIST",
-    outcome: "A fine-tuned speech synthesis model",
+    outcome: "A speech synthesis model",
     image: "assets/images/projects/diffwave-bigvgan.jpg",
     tags: ["Diffusion Models", "Speech Synthesis", "Python", "PyTorch"],
     highlights: [
@@ -135,7 +135,7 @@ export const projects = [
     type: "Research",
     role: "Researcher",
     context: "Undergraduate thesis, Universitas Airlangga",
-    outcome: "An academic stress classification model",
+    outcome: "A text classification model",
     image: "assets/images/projects/academic-stress.jpg",
     tags: ["NLP", "IndoBERT", "Python", "PyTorch"],
     highlights: [
@@ -191,7 +191,7 @@ export const projects = [
     type: "Software",
     role: "Full-stack developer",
     context: "Internal project at Omaha Investments",
-    outcome: "An internal news dashboard",
+    outcome: "A news dashboard",
     image: "assets/images/projects/omaha-news.jpg",
     tags: ["Dashboard", "Python", "FastAPI", "React"],
     highlights: [
@@ -244,7 +244,7 @@ export const projects = [
     type: "Software",
     role: "Full-stack developer",
     context: "Internship at BPS Kota Kediri",
-    outcome: "A WhatsApp survey automation app",
+    outcome: "A WhatsApp survey app",
     image: "assets/images/projects/replyline.jpg",
     tags: ["Automation", "WhatsApp", "Node.js", "React"],
     highlights: [
@@ -297,7 +297,7 @@ export const projects = [
     type: "Software",
     role: "Automation developer",
     context: "Mentoring in the BSI Scholarship Unggulan 2026 program",
-    outcome: "A mentee progress tracker",
+    outcome: "A progress tracker",
     image: "assets/images/projects/squad-tracker.jpg",
     tags: ["Automation", "Google Sheets", "Apps Script"],
     highlights: [
