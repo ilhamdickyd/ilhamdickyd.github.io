@@ -22,7 +22,7 @@ export const projects = [
     context: "Internal tool for the research team at Omaha Investments",
     outcome: "Up to 45% fewer transcription errors than a single model, in internal testing",
     image: "assets/images/projects/transcriber.jpg",
-    tags: ["Python", "Speech recognition", "FastAPI", "React", "SQLite"],
+    tags: ["Speech Recognition", "Python", "Qwen3-ASR", "Whisper", "FastAPI", "React"],
     highlights: [
       "Handles recordings that **switch languages**",
       "**Qwen3-ASR** transcribes, **Whisper** checks",
@@ -82,7 +82,7 @@ export const projects = [
     context: "KAI-X Research Internship, STATHT Lab, KAIST",
     outcome: "PESQ up 36.4% and MCD down 28.2% over the pretrained model",
     image: "assets/images/projects/diffwave-bigvgan.jpg",
-    tags: ["Python", "PyTorch", "Speech synthesis", "Google Colab"],
+    tags: ["Diffusion Models", "Speech Synthesis", "Python", "PyTorch", "Google Colab"],
     highlights: [
       "**Diffusion model** applied to speech synthesis",
       "**4.94 hours** of Indonesian-Korean speech",
@@ -137,7 +137,7 @@ export const projects = [
     context: "Undergraduate thesis, Universitas Airlangga",
     outcome: "F1-score of 77.17% on 415 held-out tweets",
     image: "assets/images/projects/academic-stress.jpg",
-    tags: ["Python", "PyTorch", "IndoBERT", "Transformers"],
+    tags: ["NLP", "IndoBERT", "Python", "PyTorch", "Transformers"],
     highlights: [
       "**50,400** tweets collected, **36,355** after cleaning",
       "**2,071** labeled by three annotators, Fleiss' Kappa **0.8268**",
@@ -193,7 +193,7 @@ export const projects = [
     context: "Internal dashboard for the team at Omaha Investments",
     outcome: "90 to 220 articles a day, grouped into stories and ready to share",
     image: "assets/images/projects/omaha-news.jpg",
-    tags: ["Python", "FastAPI", "React", "SQLite"],
+    tags: ["Dashboard", "Python", "FastAPI", "React", "SQLite"],
     highlights: [
       "News from **19 outlets** in one dashboard",
       "Reports of the same event become **one story**",
@@ -246,7 +246,7 @@ export const projects = [
     context: "Started during my internship at BPS Kota Kediri",
     outcome: "Replies recorded automatically, with unclear ones kept for review",
     image: "assets/images/projects/replyline.jpg",
-    tags: ["Node.js", "Express", "SQLite", "React"],
+    tags: ["Automation", "Node.js", "Express.js", "React", "SQLite"],
     highlights: [
       "Sends **one question** to many people",
       "Records **numbered replies** automatically",
@@ -299,7 +299,7 @@ export const projects = [
     context: "My own tool as a mentor in the BSI Scholarship Unggulan 2026 program",
     outcome: "Twelve mentees, each with their own progress file",
     image: "assets/images/projects/squad-tracker.jpg",
-    tags: ["Google Sheets", "Apps Script"],
+    tags: ["Automation", "Google Sheets", "Apps Script"],
     highlights: [
       "One **personal file** for each mentee",
       "Updated **every 15 minutes**",
@@ -354,7 +354,7 @@ export const projects = [
     context: "Internal tool at Omaha Investments",
     outcome: "120+ editions archived, usually in about a minute each",
     image: "assets/images/projects/epaper-archive.jpg",
-    tags: ["Python", "Playwright", "FastAPI", "Google Drive API", "React"],
+    tags: ["Automation", "Python", "Playwright", "Google Drive API", "FastAPI", "React"],
     highlights: [
       "One edition in **about a minute**",
       "**Original page images** instead of screenshots",
@@ -590,8 +590,15 @@ export const tagColors = {
   "Google Colab": "yellow",
   Transformers: "pink",
   IndoBERT: "pink",
-  "Speech recognition": "pink",
-  "Speech synthesis": "pink",
+  NLP: "pink",
+  "Qwen3-ASR": "pink",
+  Whisper: "pink",
+  "Speech Recognition": "purple",
+  "Speech Synthesis": "purple",
+  "Diffusion Models": "purple",
+  Automation: "purple",
+  Dashboard: "purple",
+  "Express.js": "green",
 };
 
 // Cards shown before "Load more".
