@@ -1,7 +1,7 @@
 // Projects, in display order. The same facts as the portfolio write-ups, shorter and more technical.
 // highlights: card bullets, **text** renders bold.
 // sections: shown in the project window in this order: The problem, What I did, What I learned (optional), Results.
-//   Each section has text, points (a bullet list), steps ([label, text] pairs, numbered), or a mix.
+//   Each section has text, points (a bullet list), steps (numbered: plain sentences, or [label, text] pairs in older entries), or a mix.
 // gallery: images shown at the end of the project window.
 // type: Research, Software, or Analytics, the same categories as the portfolio.
 
@@ -33,31 +33,16 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Transcribing recordings from public exposes, General Meetings of Shareholders (GMS), and other corporate activities was a recurring task for the research team. Manual transcription was time-consuming, many online services required paid subscriptions, and the recordings involved different languages.",
+        text: "Transcribing recordings from public exposes, General Meetings of Shareholders (GMS), and other corporate activities was a recurring task for the research team. Manual transcription was time-consuming, especially when a recording involved different languages.",
       },
       {
         heading: "What I did",
         steps: [
-          [
-            "Prepared the input",
-            "Audio and video uploads, YouTube links, and an inbox folder all lead to the same process.",
-          ],
-          [
-            "Segmented the audio",
-            "Voice Activity Detection (VAD) divides each recording into segments of up to 25 seconds, and the language is detected for each segment.",
-          ],
-          [
-            "Combined two models",
-            "Qwen3-ASR 1.7B generates the primary transcript and Whisper large-v3 provides an independent result. Among the models I tested as a second check, Whisper found the most errors.",
-          ],
-          [
-            "Built the review workflow",
-            "Differences between the two transcripts are highlighted, and a language model assists with refinement and translation. Users can replay the audio, edit sentences, and apply custom glossaries.",
-          ],
-          [
-            "Added export options",
-            "Transcripts can be exported into Word, plain text, translated text, and SRT subtitle formats.",
-          ],
+          "Audio and video uploads, YouTube links, and an inbox folder all lead to the same process.",
+          "Voice Activity Detection (VAD) divides each recording into segments of up to 25 seconds, and the language is detected for each segment.",
+          "Qwen3-ASR 1.7B generates the primary transcript and Whisper large-v3 provides an independent result. Among the models tested as a second check, Whisper found the most errors.",
+          "Differences between the two transcripts are highlighted, and a language model assists with refinement and translation. Users can replay the audio, edit sentences, and apply custom glossaries.",
+          "Transcripts can be exported into Word, plain text, translated text, and SRT subtitle formats.",
         ],
       },
       {
@@ -113,26 +98,11 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Learned the theory",
-            "I started with DDPM (Ho et al., 2020), covering the forward process, the reverse process, and the noise-prediction objective.",
-          ],
-          [
-            "Connected it to audio",
-            "DiffWave keeps the same objective, replaces the U-Net with dilated convolutions, and is conditioned on a mel-spectrogram.",
-          ],
-          [
-            "Prepared the data",
-            "4.94 hours of speech in 2,009 files, divided into 1,607 for training, 200 for validation, and 202 for testing.",
-          ],
-          [
-            "Fine-tuned the model",
-            "About 5,000 steps from a checkpoint pretrained on English speech (LJSpeech), using a free Google Colab GPU. Checkpoints were saved every 100 steps so training could resume after a disconnection.",
-          ],
-          [
-            "Evaluated the output",
-            "The pretrained and fine-tuned models were compared using MCD, PESQ, and STOI, with BigVGAN's output as the reference.",
-          ],
+          "The project began with DDPM (Ho et al., 2020), covering the forward process, the reverse process, and the noise-prediction objective.",
+          "DiffWave keeps the same objective, replaces the U-Net with dilated convolutions, and is conditioned on a mel-spectrogram.",
+          "The dataset has 4.94 hours of speech in 2,009 files, divided into 1,607 for training, 200 for validation, and 202 for testing.",
+          "The model was fine-tuned for about 5,000 steps from a checkpoint pretrained on English speech (LJSpeech), using a free Google Colab GPU. Checkpoints were saved every 100 steps so training could resume after a disconnection.",
+          "The pretrained and fine-tuned models were compared using MCD, PESQ, and STOI, with BigVGAN's output as the reference.",
         ],
       },
       {
@@ -183,26 +153,11 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Collected the tweets",
-            "50,400 tweets from August 2024 to July 2025, using the keywords kuliah, matkul, dosen, IPK, and UKT.",
-          ],
-          [
-            "Cleaned the data",
-            "Filtering rules and manual checks removed duplicates, advertisements, and unrelated posts, leaving 36,355 tweets.",
-          ],
-          [
-            "Labeled a sample",
-            "Three annotators followed written guidelines, giving 893 stress and 1,178 non-stress tweets with a Fleiss' Kappa of 0.8268.",
-          ],
-          [
-            "Trained two versions",
-            "IndoBERT alone, and IndoBERT with the two features added before the final layer. Both were tuned with Optuna over 30 trials.",
-          ],
-          [
-            "Compared the results",
-            "Both versions were tested on the same 415 tweets using McNemar's test.",
-          ],
+          "A total of 50,400 tweets were collected from August 2024 to July 2025, using the keywords kuliah, matkul, dosen, IPK, and UKT.",
+          "Filtering rules and manual checks removed duplicates, advertisements, and unrelated posts, leaving 36,355 tweets.",
+          "Three annotators followed written guidelines, giving 893 stress and 1,178 non-stress tweets with a Fleiss' Kappa of 0.8268.",
+          "Two versions were trained, IndoBERT alone and IndoBERT with the two features added before the final layer. Both were tuned with Optuna over 30 trials.",
+          "Both versions were tested on the same 415 tweets using McNemar's test.",
         ],
       },
       {
@@ -254,30 +209,12 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Synced the articles",
-            "News from 19 outlets is gathered in Google Sheets and copied into SQLite five times a day.",
-          ],
-          [
-            "Processed the content",
-            "Each article is matched to the companies it mentions and labeled by sentiment and topic.",
-          ],
-          [
-            "Grouped related reports",
-            "One event can be reported by five to ten outlets, so these articles are combined into one story.",
-          ],
-          [
-            "Designed the dashboard",
-            "The layout is inspired by a newspaper. The companies we cover appear first, followed by the wider market.",
-          ],
-          [
-            "Prepared the digest",
-            "Selected stories become short English summaries with article links, ready to be sent through WhatsApp.",
-          ],
-          [
-            "Added Ask AI",
-            "It searches the collected articles and answers questions with cited sources.",
-          ],
+          "News from 19 outlets is gathered in Google Sheets and copied into SQLite five times a day.",
+          "Each article is matched to the companies it mentions and labeled by sentiment and topic.",
+          "One event can be reported by five to ten outlets, so these articles are combined into one story.",
+          "The layout is inspired by a newspaper. The companies we cover appear first, followed by the wider market.",
+          "Selected stories become short English summaries with article links, ready to be sent through WhatsApp.",
+          "Ask AI searches the collected articles and answers questions with cited sources.",
         ],
       },
       {
@@ -325,26 +262,11 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Built the first version",
-            "It sent the question and recorded replies of 1 or 2, while other replies were not recorded.",
-          ],
-          [
-            "Expanded the answers",
-            "Each survey can now have two to nine possible answers, and variations such as \"1.\" and \"satu\" (one) are recognized.",
-          ],
-          [
-            "Handled unclear replies",
-            "The application asks once more, then moves the reply to a review list if it still can't be read.",
-          ],
-          [
-            "Controlled the sending",
-            "Messages go out one at a time, within set hours and a daily limit.",
-          ],
-          [
-            "Checked the totals",
-            "The summary and the list now follow the same rule, supported by an automated test.",
-          ],
+          "The first version sent the question and recorded replies of 1 or 2, while other replies were not recorded.",
+          "Each survey can now have two to nine possible answers, and variations such as \"1.\" and \"satu\" (one) are recognized.",
+          "When a reply is unclear, the application asks once more, then moves it to a review list if it still can't be read.",
+          "Messages go out one at a time, within set hours and a daily limit.",
+          "The summary and the list now follow the same rule, supported by an automated test.",
         ],
       },
       {
@@ -393,26 +315,11 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Connected the records",
-            "Attendance and submissions are taken from the program's data, and each activity is marked as done, late, missed, or pending.",
-          ],
-          [
-            "Created personal files",
-            "Google Apps Script updates a read-only file for each mentee every 15 minutes.",
-          ],
-          [
-            "Built a mentor dashboard",
-            "It shows the whole squad by month and who may need a reminder or additional support.",
-          ],
-          [
-            "Added automatic checks",
-            "Mistyped student IDs and replacement assignments filed under the wrong month are pointed out for correction.",
-          ],
-          [
-            "Protected personal data",
-            "Student IDs and contact details are not included in the personal files.",
-          ],
+          "Attendance and submissions are taken from the program's data, and each activity is marked as done, late, missed, or pending.",
+          "Google Apps Script updates a read-only file for each mentee every 15 minutes.",
+          "A mentor dashboard shows the whole squad by month and who may need a reminder or additional support.",
+          "Automatic checks point out mistyped student IDs and replacement assignments filed under the wrong month.",
+          "Student IDs and contact details are not included in the personal files.",
         ],
       },
       {
@@ -463,26 +370,11 @@ export const projects = [
       {
         heading: "What I did",
         steps: [
-          [
-            "Automated the capture",
-            "Users paste the link of one or more editions, and Playwright opens each one and goes through every page.",
-          ],
-          [
-            "Improved the quality",
-            "The first version used screenshots. Downloading the original page images made the text sharper and the process faster.",
-          ],
-          [
-            "Verified each page",
-            "Some pages took more than 45 seconds to load, and two of the first 105 PDFs I checked contained blank pages. The application now confirms that each page has fully loaded.",
-          ],
-          [
-            "Added retries",
-            "A failed edition is tried again after 15 minutes, one hour, and three hours.",
-          ],
-          [
-            "Simplified the system",
-            "Five separate services were replaced with a single application.",
-          ],
+          "Users paste the link of one or more editions, and Playwright opens each one and goes through every page.",
+          "The first version used screenshots. Downloading the original page images made the text sharper and the process faster.",
+          "Some pages took more than 45 seconds to load, and two of the first 105 PDFs I checked contained blank pages. The application now confirms that each page has fully loaded.",
+          "A failed edition is tried again after 15 minutes, one hour, and three hours.",
+          "The first version ran five separate services, which were replaced with a single application.",
         ],
       },
       {

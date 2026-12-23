@@ -44,7 +44,7 @@ export const projectPage = (p) => `
         ${s.points ? `<ul>${each(s.points, (x) => `<li>${esc(x)}</li>`)}</ul>` : ""}
         ${
           s.steps
-            ? `<ol class="steps">${each(s.steps, ([label, text]) => `<li><b>${esc(label)}.</b> ${esc(text)}</li>`)}</ol>`
+            ? `<ol class="steps">${each(s.steps, (x) => (Array.isArray(x) ? `<li><b>${esc(x[0])}.</b> ${esc(x[1])}</li>` : `<li>${esc(x)}</li>`))}</ol>`
             : ""
         }
       </section>`,
