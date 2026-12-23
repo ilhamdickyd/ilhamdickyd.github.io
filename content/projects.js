@@ -532,7 +532,7 @@ export const projects = [
           ],
           [
             "Chose the number of clusters",
-            "The first version used seven, because Kalimantan Utara's missing HDI and expenditure for 2010 to 2012 were counted as zeros. With those years treated as missing, the Elbow Method and the silhouette score (0.474) both point to three. The course report still shows the original seven.",
+            "The first version used seven, because Kalimantan Utara's missing HDI and expenditure for 2010 to 2012 were counted as zeros. With those years treated as missing, the Elbow curve only narrows it down to three or four, and the silhouette score (0.474) settles on three.",
           ],
           [
             "Built the dashboard",
