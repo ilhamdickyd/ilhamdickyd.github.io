@@ -33,16 +33,16 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Transcribing recordings from public exposes, General Meetings of Shareholders (GMS), and other corporate activities was a recurring task for the research team. Manual transcription was time-consuming, especially when a recording involved different languages.",
+        text: "While supporting the research team at Omaha Investments, I noticed that transcribing recordings from public exposes, General Meetings of Shareholders (GMS), and other corporate activities was a recurring task. Manual transcription was time-consuming, especially when a recording involved different languages.",
       },
       {
-        heading: "What I did",
+        heading: "How it works",
         steps: [
-          "Audio and video uploads, YouTube links, and an inbox folder all lead to the same process.",
+          "Users upload audio or video files, provide YouTube links, or submit recordings through a designated inbox folder.",
           "Voice Activity Detection (VAD) divides each recording into segments of up to 25 seconds, and the language is detected for each segment.",
           "Qwen3-ASR 1.7B generates the primary transcript and Whisper large-v3 provides an independent result. Among the models tested as a second check, Whisper found the most errors.",
-          "Differences between the two transcripts are highlighted, and a language model assists with refinement and translation. Users can replay the audio, edit sentences, and apply custom glossaries.",
-          "Transcripts can be exported into Word, plain text, translated text, and SRT subtitle formats.",
+          "The application compares both transcripts, highlights differences, and uses a language model for refinement and translation. Users can listen to the original audio, edit sentences, and use custom glossaries for specialized terminology.",
+          "Reviewed transcripts can be exported into Word, plain text, translated text, and SRT subtitle formats.",
         ],
       },
       {
@@ -52,7 +52,7 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "Up to 45% fewer errors than a single model, in internal testing",
+          "Up to 45% fewer errors than a single model in internal testing",
           "Transcription, review, and document preparation in one application",
         ],
       },
@@ -148,7 +148,7 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Many students share their academic experiences on X (Twitter), but research on academic stress in Indonesia was still limited. This thesis also tests whether two linguistic features associated with distress, first-person pronouns and negative words, could improve IndoBERT.",
+        text: "I am interested in social issues such as education, health, and the environment, and wanted my thesis to connect them with data science. Many students share their academic experiences on X (Twitter), but research on academic stress in Indonesia was still limited. This thesis also tests whether two linguistic features associated with distress, first-person pronouns and negative words, could improve IndoBERT.",
       },
       {
         heading: "What I did",
@@ -207,14 +207,14 @@ export const projects = [
         text: "The team needs news about the companies we cover as quickly and accurately as possible, but the information was spread across many news outlets. Even after the articles were collected in a spreadsheet, finding the relevant ones still took time.",
       },
       {
-        heading: "What I did",
+        heading: "How it works",
         steps: [
           "Articles from 19 news outlets are gathered in Google Sheets and copied into the database five times a day.",
           "Each article is matched to the companies it mentions and labeled by sentiment and topic.",
           "The same event often appears in several outlets, so these reports are combined into one story.",
           "The companies we cover appear first, followed by the wider market.",
           "Selected stories become short English summaries with article links, ready to be sent through WhatsApp.",
-          "For Ask AI, more than 15,000 articles are indexed in the database. The model searches the index, reads only the most relevant articles, and answers with links to its sources, while figures are calculated directly from the database.",
+          "For Ask AI, every article is indexed in the database. The model searches the index, reads only the most relevant articles, and answers with links to its sources, while figures are calculated directly from the database.",
         ],
       },
       {
@@ -257,7 +257,7 @@ export const projects = [
     sections: [
       {
         heading: "The problem",
-        text: "Badan Pusat Statistik (BPS) recruits field partners to help carry out its surveys. Each person had to be contacted individually to confirm their availability, and every answer was recorded by hand.",
+        text: "Badan Pusat Statistik (BPS) recruits field partners to help carry out its surveys. During my internship, I noticed that confirming their availability was a repetitive task. Each person had to be contacted individually on WhatsApp, and every answer was recorded by hand.",
       },
       {
         heading: "What I did",
@@ -313,7 +313,7 @@ export const projects = [
         text: "Records for classes, mentoring sessions, assignments, and quizzes were spread across several links, and each mentee had to find their own name in every file.",
       },
       {
-        heading: "What I did",
+        heading: "How it works",
         steps: [
           "Attendance and submissions are taken from the program's data, and each activity is marked as done, late, missed, or pending.",
           "Google Apps Script updates a read-only file for each mentee every 15 minutes.",
@@ -434,6 +434,7 @@ export const projects = [
       {
         heading: "Results",
         points: [
+          "Three clusters had a Silhouette Score of 0.474, compared with 0.421 for seven",
           "Five provinces in the most prosperous cluster, with an average poverty rate of 6.95% and an HDI of 76.15",
           "Nusa Tenggara Timur, Papua, and Papua Barat in the most vulnerable cluster, with 25.19% and 61.54",
           "The other 26 provinces close to the national average, with 10.79% and 68.89",

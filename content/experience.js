@@ -12,9 +12,9 @@ export const experience = [
     logo: "assets/images/logos/omaha.png",
     logoName: "Omaha Investments",
     points: [
-      "Built Transcriber, which cut transcription errors by up to 45% in internal testing",
-      "Built The Omaha News, an internal dashboard for news on Indonesian listed companies",
-      "Built E-paper Archive, which saves each daily newspaper edition to Google Drive",
+      "Developed Transcriber using Qwen3-ASR and Whisper, reducing transcription errors by up to 45% compared with a single model in internal testing",
+      "Built The Omaha News, an internal dashboard using FastAPI and React for following, analyzing, and sharing news on Indonesian listed companies",
+      "Built E-paper Archive with Playwright and Google Drive, replacing manual screenshots with high-resolution PDFs",
     ],
     links: [
       { label: "Transcriber", href: "#projects/transcriber" },
@@ -30,7 +30,7 @@ export const experience = [
     logoName: "BSI",
     points: [
       "Mentor 12 awardees in the BSI Scholarship Unggulan 2026 program",
-      "Built Squad Tracker to follow each awardee's monthly progress",
+      "Built Squad Tracker, which follows each mentee's attendance, assignments, and monthly progress",
     ],
     links: [{ label: "Squad Tracker", href: "#projects/squad-tracker" }],
   },
@@ -41,7 +41,8 @@ export const experience = [
     logo: "assets/images/logos/kaist.png",
     logoName: "KAIST",
     points: [
-      "Fine-tuned a DiffWave vocoder for low-resource text-to-speech",
+      "Researched the application of mathematics in diffusion models",
+      "Fine-tuned a DiffWave vocoder on 4.94 hours of Indonesian-Korean speech data",
       "Improved PESQ by 36.4% and reduced MCD by 28.2% over the pretrained model",
     ],
     links: [
@@ -65,7 +66,7 @@ export const experience = [
     logo: "assets/images/logos/bps.png",
     logoName: "BPS",
     points: [
-      "Started Replyline, a WhatsApp survey bot built with Node.js",
+      "Started Replyline, a WhatsApp bot that sends one question to a contact list and records each reply automatically",
     ],
     links: [
       { label: "Replyline", href: "#projects/replyline" },
