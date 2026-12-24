@@ -384,8 +384,7 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "120+ editions archived in Google Drive, usually in about a minute each",
-          "PDFs that stay readable when zoomed in",
+          "High-resolution PDFs that stay readable when zoomed in",
           "A calendar of saved and missing editions",
         ],
       },
