@@ -239,7 +239,7 @@ export const projects = [
   {
     id: "replyline",
     title: "Replyline",
-    date: "Jan 2025 to Dec 2026",
+    date: "Jan 2025",
     type: "Software",
     role: "Full-stack developer",
     context: "Internship at BPS Kota Kediri",
