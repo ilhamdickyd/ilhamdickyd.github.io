@@ -113,7 +113,7 @@ export const projects = [
         heading: "Results",
         points: [
           "PESQ from 1.701 to 2.320 (+36.4%)",
-          "MCD from 5.820 to 4.180 dB (−28.2%), where lower is better",
+          "MCD from 5.820 to 4.180 dB (−28.2%)",
           "STOI from 0.872 to 0.925",
           "The scores measure similarity to BigVGAN's output, and there was no listening test",
         ],
@@ -210,8 +210,7 @@ export const projects = [
         heading: "How it works",
         steps: [
           "Articles from 19 news outlets are gathered in Google Sheets and copied into the database five times a day.",
-          "Each article is matched to the companies it mentions and labeled by sentiment and topic.",
-          "The same event often appears in several outlets, so these reports are combined into one story.",
+          "Each article is matched to the companies it mentions, labeled by sentiment and topic, and grouped with other reports of the same event.",
           "The companies we cover appear first, followed by the wider market.",
           "Selected stories become short English summaries with article links, ready to be sent through WhatsApp.",
           "For Ask AI, every article is indexed in the database. The model searches the index, reads only the most relevant articles, and answers with links to its sources, while figures are calculated directly from the database.",
@@ -224,7 +223,7 @@ export const projects = [
       {
         heading: "Results",
         points: [
-          "90 to 220 articles every working day in one dashboard, of which about 9% mention the companies we cover",
+          "Daily briefing on the companies we cover",
           "Company pages with past news and sentiment",
           "Weekly trends and CSV export for further analysis",
         ],
