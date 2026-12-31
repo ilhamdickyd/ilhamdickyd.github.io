@@ -237,6 +237,60 @@ export const projects = [
     links: [{ label: "Write-up", href: PORTFOLIO + "omaha-news" }],
   },
   {
+    id: "sayline",
+    title: "Sayline",
+    date: "Dec 2026",
+    type: "Software",
+    role: "Full-stack developer",
+    context: "Personal project",
+    outcome: "Multilingual video subtitling app",
+    image: "assets/images/projects/sayline.jpg",
+    tags: ["Speech Recognition", "Python", "Qwen3-ASR", "React"],
+    highlights: [
+      "Adds **Indonesian subtitles** to videos",
+      "Works with **six languages**",
+      "**MOSS** transcribes, **Qwen3-ASR** catches missed speech",
+    ],
+    overview:
+      "An application that translates videos in other languages into Indonesian and adds the subtitles automatically. It works with Mandarin, Japanese, Korean, Thai, Filipino, and English. The screenshots use sample clips from Wikitongues (CC BY-SA 4.0).",
+    sections: [
+      {
+        heading: "The problem",
+        text: "Videos in several languages are difficult to follow without subtitles. Making them manually means transcribing each sentence, translating it, and matching it to the right moment in the video.",
+      },
+      {
+        heading: "How it works",
+        steps: [
+          "Users add a video file or paste a YouTube link.",
+          "MOSS-Transcribe-Diarize writes down what is said and when, while Qwen3-ASR provides a second transcript to catch missed speech.",
+          "Repeated or made-up text, which speech models can produce over music, is removed.",
+          "A language model reads the full transcript to understand its context, translates it into Indonesian, and checks the numbers and names.",
+          "Each subtitle is kept to two lines of up to 42 characters and matched to the speech.",
+          "Every step is saved, so an interrupted video continues from where it stopped.",
+        ],
+      },
+      {
+        heading: "What I learned",
+        text: "Test data can't replace real recordings. Covering printed subtitles worked well on the images I made for testing, but on a real clip a poster on the wall was mistaken for a subtitle.",
+      },
+      {
+        heading: "Results",
+        points: [
+          "Transcription, translation, and playback in one application",
+          "A transcript in both languages, with chapters and a short summary",
+          "Export to video, SRT, Word, and plain text",
+        ],
+      },
+    ],
+    gallery: [
+      { src: G + "sayline-1.jpg", alt: "The front page, with a subtitle shown on a sample scene" },
+      { src: G + "sayline-2.jpg", alt: "The Watch page, with Indonesian subtitles and a transcript that follows the video" },
+      { src: G + "sayline-3.jpg", alt: "The Videos page, with the last video watched and its chapters" },
+      { src: G + "sayline-4.jpg", alt: "Editing one sentence, with the original text above the translation" },
+    ],
+    links: [{ label: "Write-up", href: PORTFOLIO + "sayline" }],
+  },
+  {
     id: "replyline",
     title: "Replyline",
     date: "Jan 2025",
